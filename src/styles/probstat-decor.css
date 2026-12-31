@@ -273,3 +273,48 @@ html[data-theme="dark"] .lesson-hero-visual { border-color: rgba(221,245,232,.5)
   .materials-group__icon, .lesson-hero-visual__icon,
   .lesson-hero-visual__bars i, .lesson-hero-visual__coin { animation: none; }
 }
+
+/* Halaman materi penuh, tanpa jendela dan sidebar */
+.materials-learning.is-reading .materials-learning__intro,
+.materials-learning.is-reading .materials-learning__tools,
+.materials-learning.is-reading .materials-learning__results { display: none; }
+.lesson-page { max-width: 980px; margin: 0 auto; animation: materials-fade-up .5s cubic-bezier(.22,1,.36,1) both; }
+.lesson-page__header { margin-bottom: 22px; }
+.lesson-page__back {
+  display: inline-flex; margin-bottom: 18px; padding: 11px 18px;
+  border: 2px solid #0f172a; border-radius: 999px; background: #fff;
+  font-weight: 900; cursor: pointer; box-shadow: 3px 3px 0 #0f172a;
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+.lesson-page__back:hover { transform: translateY(-2px); box-shadow: 5px 5px 0 #0f172a; }
+.lesson-page__header .lesson-dialog__eyebrow {
+  display: block; color: #0284c7; font-size: 13px; font-weight: 900; letter-spacing: .08em;
+}
+.lesson-page__header h2 { margin: 6px 0 0; font-size: clamp(30px, 5vw, 48px); font-weight: 950; line-height: 1.1; }
+.lesson-page .lesson-dialog__body { overflow: visible; padding: 0; }
+.lesson-page__footer {
+  display: flex; justify-content: space-between; gap: 14px;
+  margin: 28px 0 10px; padding-top: 20px; border-top: 2px dashed rgba(15,23,42,.3);
+}
+.lesson-page .lesson-objective,
+.lesson-page .lesson-theory,
+.lesson-page .lesson-detail-section,
+.lesson-page .lesson-practice,
+.lesson-page .lesson-calculator {
+  border: 2px solid rgba(15,23,42,.85); border-radius: 18px;
+  padding: 22px; margin-bottom: 18px; background: rgba(255,255,255,.82);
+  animation: materials-fade-up .45s cubic-bezier(.22,1,.36,1) both;
+}
+.lesson-page .lesson-feature-links { background: linear-gradient(120deg, rgba(221,245,232,.95), rgba(219,234,254,.9)); }
+.lesson-page .learning-feature-link {
+  display: inline-flex; margin: 6px 8px 6px 0; padding: 12px 18px;
+  border: 2px solid #0f172a; border-radius: 14px; background: #fff;
+  font-weight: 900; box-shadow: 3px 3px 0 #0f172a;
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+.lesson-page .learning-feature-link:hover { transform: translateY(-3px); box-shadow: 5px 6px 0 #0f172a; }
+html[data-theme="dark"] .lesson-page .lesson-objective,
+html[data-theme="dark"] .lesson-page .lesson-theory,
+html[data-theme="dark"] .lesson-page .lesson-detail-section,
+html[data-theme="dark"] .lesson-page .lesson-practice,
+html[data-theme="dark"] .lesson-page .lesson-calculator { background: rgba(19,29,49,.88); }

@@ -279,7 +279,7 @@ export function initMaterialsPage() {
   }
 
   let progress = readProgress();
-  let activeCategory = 'all';
+  let activeCategory = 'basics';
   let activeLessonIndex = 0;
   let previousFocus = null;
   root.innerHTML = `
@@ -302,40 +302,27 @@ export function initMaterialsPage() {
         <p class="materials-result-count" data-result-count></p>
         <div class="materials-lesson-grid" data-lesson-grid></div>
       </div>
-      <dialog class="lesson-dialog" aria-labelledby="lesson-dialog-title">
-        <header class="lesson-dialog__header">
-          <div><span class="lesson-dialog__eyebrow"></span><h2 id="lesson-dialog-title"></h2></div>
-          <button class="lesson-dialog__close" type="button" aria-label="Tutup materi">×</button>
+      <section class="lesson-page" aria-labelledby="lesson-dialog-title" hidden>
+        <header class="lesson-page__header">
+          <button class="lesson-page__back" type="button">← Kembali ke daftar materi</button>
+          <span class="lesson-dialog__eyebrow"></span>
+          <h2 id="lesson-dialog-title"></h2>
         </header>
-        <div class="lesson-dialog__layout">
-          <nav class="lesson-toc" aria-label="Daftar isi materi">
-            <strong>Daftar isi</strong>
-            <button type="button" data-jump="lesson-objective">Tujuan belajar</button>
-            <button type="button" data-jump="lesson-theory">Penjelasan</button>
-            <button type="button" data-jump="lesson-formula">Rumus</button>
-            <button type="button" data-jump="lesson-application">Penerapan</button>
-            <button type="button" data-jump="lesson-interactive">Fitur interaktif</button>
-            <button type="button" data-jump="lesson-calculator">Kalkulator materi</button>
-            <button type="button" data-jump="lesson-practice">Latihan</button>
-          </nav>
-          <article class="lesson-dialog__body" tabindex="0">
-            <div class="lesson-article" data-lesson-content></div>
-          </article>
-        </div>
-        <footer class="lesson-dialog__footer">
+        <article class="lesson-dialog__body"></article>
+        <footer class="lesson-page__footer">
           <button class="btn btn-ghost" type="button" data-lesson-prev>Sebelumnya</button>
           <button class="btn btn-primary" type="button" data-lesson-next>Materi berikutnya →</button>
         </footer>
-      </dialog>
+      </section>
     </div>
   `;
   initMaterialsCourseGuide(root.querySelector('.materials-learning__intro'));
 
   const grid = root.querySelector('[data-lesson-grid]');
-  const dialog = root.querySelector('.lesson-dialog');
+  const dialog = root.querySelector('.lesson-page');
   const article = root.querySelector('[data-lesson-content]');
   const body = root.querySelector('.lesson-dialog__body');
-  const closeButton = root.querySelector('.lesson-dialog__close');
+  const closeButton = root.querySelector('.lesson-page__back');
   const search = root.querySelector('[data-material-search]');
 
   function renderProgress() {
@@ -346,7 +333,7 @@ export function initMaterialsPage() {
   function renderCategories() {
     const container = root.querySelector('.materials-categories');
     container.replaceChildren();
-    const items = [{ id: 'all', label: 'Semua materi' }, ...categories];
+    const items = categories;
     items.forEach(({ id, label }) => {
       const button = createElement('button', `category-filter${activeCategory === id ? ' is-active' : ''}`, label);
       button.type = 'button';
@@ -363,7 +350,7 @@ export function initMaterialsPage() {
   function renderLessons() {
     const query = search.value.trim().toLocaleLowerCase('id-ID');
     const filtered = lessons.filter((lesson) => {
-      const matchesCategory = activeCategory === 'all' || lesson.category.id === activeCategory;
+      const matchesCategory = lesson.category.id === activeCategory;
       const matchesQuery = !query || `${lesson.title} ${lesson.summary} ${lesson.category.label} ${lesson.markdown}`.toLocaleLowerCase('id-ID').includes(query);
       return matchesCategory && matchesQuery;
     });
@@ -453,8 +440,10 @@ export function initMaterialsPage() {
     activeLessonIndex = index;
     previousFocus = document.activeElement;
     renderLesson();
-    dialog.showModal();
-    closeButton.focus();
+    root.querySelector('.materials-learning').classList.add('is-reading');
+    dialog.hidden = false;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    closeButton.focus({ preventScroll: true });
   }
 
   function renderLesson() {
@@ -463,7 +452,7 @@ export function initMaterialsPage() {
     root.querySelector('#lesson-dialog-title').textContent = lesson.title;
     root.querySelector('[data-lesson-prev]').disabled = activeLessonIndex === 0;
     root.querySelector('[data-lesson-next]').disabled = activeLessonIndex === lessons.length - 1;
-    body.scrollTop = 0;
+    window.scrollTo({ top: 0 });
     const calculator = calculatorMarkup(lesson.number);
     article.innerHTML = `
       <section class="lesson-hero-visual" aria-hidden="true">
@@ -513,8 +502,9 @@ export function initMaterialsPage() {
 
   function updateReadingProgress() {
     const lesson = lessons[activeLessonIndex];
-    const remaining = body.scrollHeight - body.clientHeight;
-    const fraction = remaining <= 0 ? 1 : Math.min(1, Math.max(0, body.scrollTop / remaining));
+    if (dialog.hidden) return;
+    const remaining = document.documentElement.scrollHeight - window.innerHeight;
+    const fraction = remaining <= 0 ? 1 : Math.min(1, Math.max(0, window.scrollY / remaining));
     if (fraction >= 0.98 && !progress.has(lesson.number)) {
       progress.add(lesson.number);
       saveProgress(progress);
@@ -674,7 +664,7 @@ export function initMaterialsPage() {
 
   root.addEventListener('click', (event) => {
     if (event.target.closest('.learning-feature-link')) {
-      dialog.close();
+      closeLessonPage();
       return;
     }
     const toggle = event.target.closest('.calculator-toggle');
@@ -706,7 +696,7 @@ export function initMaterialsPage() {
       }
       return;
     }
-    if (event.target.closest('.lesson-dialog__close')) dialog.close();
+    if (event.target.closest('.lesson-page__back')) closeLessonPage();
   });
 
   root.addEventListener('reset', (event) => {
@@ -718,14 +708,14 @@ export function initMaterialsPage() {
     });
   });
 
-  dialog.addEventListener('click', (event) => {
-    if (event.target === dialog) dialog.close();
-  });
-  dialog.addEventListener('close', () => {
+  function closeLessonPage() {
+    dialog.hidden = true;
+    root.querySelector('.materials-learning').classList.remove('is-reading');
+    renderLessons();
     previousFocus?.focus?.();
     previousFocus = null;
-  });
-  body.addEventListener('scroll', updateReadingProgress, { passive: true });
+  }
+  window.addEventListener('scroll', updateReadingProgress, { passive: true });
   search.addEventListener('input', renderLessons);
 
   renderProgress();
