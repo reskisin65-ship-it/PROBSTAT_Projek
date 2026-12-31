@@ -5,11 +5,11 @@ import { initMaterialsCourseGuide } from './materials-course-guide.js';
 
 const STORAGE_KEY = 'probability-3d-learning-progress';
 const categories = [
-  { id: 'basics', label: 'Probabilitas Dasar', first: 1, last: 7 },
-  { id: 'counting', label: 'Teknik Menghitung', first: 8, last: 9 },
-  { id: 'distributions', label: 'Distribusi Peluang', first: 10, last: 16 },
-  { id: 'statistics', label: 'Statistika Deskriptif', first: 17, last: 25 },
-  { id: 'simulation', label: 'Simulasi', first: 26, last: 26 },
+  { id: 'basics', label: 'Probabilitas Dasar', first: 1, last: 7, icon: '⚄', desc: 'Fondasi peluang: ruang sampel, komplemen, gabungan, irisan, dan peluang bersyarat.' },
+  { id: 'counting', label: 'Teknik Menghitung', first: 8, last: 9, icon: '123', desc: 'Permutasi dan kombinasi untuk menghitung banyak susunan dan pilihan.' },
+  { id: 'distributions', label: 'Distribusi Peluang', first: 10, last: 16, icon: '∿', desc: 'Variabel acak, Binomial, Uniform, Normal, dan rata-rata sampel.' },
+  { id: 'statistics', label: 'Statistika Deskriptif', first: 17, last: 25, icon: '▥', desc: 'Merangkum data: mean, median, modus, kuartil, varians, dan kemencengan.' },
+  { id: 'simulation', label: 'Simulasi', first: 26, last: 26, icon: '↻', desc: 'Membandingkan hasil percobaan acak dengan peluang teoretis.' },
 ];
 
 const summaries = [
@@ -373,18 +373,39 @@ export function initMaterialsPage() {
       grid.append(createElement('p', 'materials-empty', 'Tidak ada materi yang cocok. Coba kata kunci atau kategori lain.'));
       return;
     }
-    filtered.forEach((lesson) => {
-      const card = createElement('button', `lesson-card${progress.has(lesson.number) ? ' is-complete' : ''}`);
-      card.type = 'button';
-      card.setAttribute('aria-label', `Buka materi ${lesson.number}: ${lesson.title}${progress.has(lesson.number) ? ', selesai dibaca' : ''}`);
-      const number = createElement('span', 'lesson-card__number', String(lesson.number).padStart(2, '0'));
-      const category = createElement('span', 'lesson-card__category', lesson.category.label);
-      const title = createElement('strong', 'lesson-card__title', lesson.title);
-      const summary = createElement('span', 'lesson-card__summary', lesson.summary);
-      const status = createElement('span', 'lesson-card__status', progress.has(lesson.number) ? '✓ Selesai dibaca' : 'Mulai belajar →');
-      card.append(number, category, title, summary, status);
-      card.addEventListener('click', () => openLesson(lesson.number));
-      grid.append(card);
+    categories.forEach((category) => {
+      const group = filtered.filter((lesson) => lesson.category.id === category.id);
+      if (!group.length) return;
+      const section = createElement('section', 'materials-group');
+      section.dataset.category = category.id;
+      const head = createElement('header', 'materials-group__head');
+      const icon = createElement('span', 'materials-group__icon', category.icon);
+      icon.setAttribute('aria-hidden', 'true');
+      const headText = createElement('div', 'materials-group__text');
+      headText.append(
+        createElement('h3', 'materials-group__title', category.label),
+        createElement('p', 'materials-group__desc', category.desc),
+      );
+      const count = createElement('span', 'materials-group__count', `${group.length} sub-materi`);
+      head.append(icon, headText, count);
+      const groupGrid = createElement('div', 'materials-group__grid');
+      group.forEach((lesson, lessonIndex) => {
+        const card = createElement('button', `lesson-card${progress.has(lesson.number) ? ' is-complete' : ''}`);
+        card.type = 'button';
+        card.style.setProperty('--card-index', lessonIndex);
+        card.setAttribute('aria-label', `Buka materi ${lesson.number}: ${lesson.title}${progress.has(lesson.number) ? ', selesai dibaca' : ''}`);
+        const visual = createElement('span', 'lesson-card__visual', category.icon);
+        visual.setAttribute('aria-hidden', 'true');
+        const number = createElement('span', 'lesson-card__number', String(lesson.number).padStart(2, '0'));
+        const title = createElement('strong', 'lesson-card__title', lesson.title);
+        const summary = createElement('span', 'lesson-card__summary', lesson.summary);
+        const status = createElement('span', 'lesson-card__status', progress.has(lesson.number) ? '✓ Selesai dibaca' : 'Mulai belajar →');
+        card.append(visual, number, title, summary, status);
+        card.addEventListener('click', () => openLesson(lesson.number));
+        groupGrid.append(card);
+      });
+      section.append(head, groupGrid);
+      grid.append(section);
     });
   }
 
@@ -445,9 +466,23 @@ export function initMaterialsPage() {
     body.scrollTop = 0;
     const calculator = calculatorMarkup(lesson.number);
     article.innerHTML = `
+      <section class="lesson-hero-visual" aria-hidden="true">
+        <span class="lesson-hero-visual__icon">${lesson.category.icon}</span>
+        <span class="lesson-hero-visual__bars"><i></i><i></i><i></i><i></i><i></i></span>
+        <span class="lesson-hero-visual__coin">½</span>
+      </section>
       <section id="lesson-objective" class="lesson-objective">
         <span class="lesson-section-label">TUJUAN BELAJAR</span>
         <p>${escapeHtml(lesson.summary)}</p>
+      </section>
+      <section id="lesson-interactive" class="lesson-detail-section lesson-feature-links">
+        <span class="lesson-section-label">COBA FITUR INTERAKTIF</span>
+        <h3>Eksplorasi langsung</h3>
+        <p>Coba simulasi atau kalkulator pada halaman interaktif yang berhubungan dengan materi ini.</p>
+        <div>${lesson.details.links.map((key) => {
+    const feature = interactiveFeatures[key];
+    return `<a class="btn learning-feature-link" href="#page-${feature.route}">${escapeHtml(feature.label)} <span aria-hidden="true">→</span></a>`;
+  }).join('')}</div>
       </section>
       <section id="lesson-theory" class="lesson-theory">
         <span class="lesson-section-label">PENJELASAN MATERI</span>
@@ -461,15 +496,6 @@ export function initMaterialsPage() {
       <section id="lesson-application" class="lesson-detail-section">
         <span class="lesson-section-label">CONTOH PENERAPAN</span>
         <p>${escapeHtml(lesson.details.application)}</p>
-      </section>
-      <section id="lesson-interactive" class="lesson-detail-section lesson-feature-links">
-        <span class="lesson-section-label">COBA FITUR INTERAKTIF</span>
-        <h3>Eksplorasi langsung</h3>
-        <p>Coba simulasi atau kalkulator pada halaman interaktif yang berhubungan dengan materi ini.</p>
-        <div>${lesson.details.links.map((key) => {
-    const feature = interactiveFeatures[key];
-    return `<a class="btn learning-feature-link" href="#page-${feature.route}">${escapeHtml(feature.label)} <span aria-hidden="true">→</span></a>`;
-  }).join('')}</div>
       </section>
       ${calculator}
       <section id="lesson-practice" class="lesson-practice">

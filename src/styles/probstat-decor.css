@@ -145,3 +145,131 @@ html[data-theme="dark"] .topic-chip::before {
   .probstat-marquee, .probstat-marquee__coin { animation: none; }
   .probstat-marquee { transform: none; }
 }
+
+/* Materi per bagian: grup kategori, kartu visual, dialog animatif */
+.materials-lesson-grid { display: block; }
+.materials-group { margin: 0 0 34px; animation: materials-fade-up .55s cubic-bezier(.22,1,.36,1) both; }
+.materials-group__head {
+  display: flex; align-items: center; gap: 16px;
+  padding: 18px 20px; margin-bottom: 16px;
+  border: 2px solid #0f172a; border-radius: 20px;
+  background: linear-gradient(120deg, rgba(221,245,232,.95), rgba(219,234,254,.9));
+  box-shadow: 5px 5px 0 #0f172a;
+}
+.materials-group__icon {
+  flex: 0 0 58px; width: 58px; height: 58px; display: grid; place-items: center;
+  border: 2px solid #0f172a; border-radius: 16px; background: #fff;
+  font-size: 26px; font-weight: 900; color: #176b4b;
+  animation: materials-bob 3.2s ease-in-out infinite;
+}
+.materials-group__title { margin: 0 0 4px; font-size: clamp(19px, 2.4vw, 26px); font-weight: 900; }
+.materials-group__desc { margin: 0; color: #475569; font-size: 14px; line-height: 1.55; }
+.materials-group__count {
+  margin-left: auto; flex: 0 0 auto; padding: 7px 12px;
+  border: 2px solid #0f172a; border-radius: 999px; background: #fef9c3;
+  font-size: 12px; font-weight: 900; white-space: nowrap;
+}
+.materials-group__grid {
+  display: grid; gap: 16px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+}
+.materials-group .lesson-card {
+  min-height: 210px; padding: 20px; border-radius: 20px;
+  animation: materials-fade-up .5s cubic-bezier(.22,1,.36,1) both;
+  animation-delay: calc(var(--card-index, 0) * 60ms);
+}
+.lesson-card__visual {
+  width: 52px; height: 52px; display: grid; place-items: center;
+  margin-bottom: 14px; border: 2px solid #0f172a; border-radius: 14px;
+  background: linear-gradient(135deg, #ddf5e8, #dbeafe);
+  font-size: 24px; font-weight: 900; color: #176b4b;
+  transition: transform .35s cubic-bezier(.22,1,.36,1);
+}
+.lesson-card:hover .lesson-card__visual { transform: rotate(-6deg) scale(1.12); }
+.materials-group .lesson-card__title { font-size: 17px; }
+.materials-group .lesson-card__summary { font-size: 13px; line-height: 1.6; }
+.materials-group .lesson-card__status { font-size: 13px; }
+
+.lesson-hero-visual {
+  position: relative; display: flex; align-items: flex-end; gap: 22px;
+  min-height: 150px; padding: 24px; margin-bottom: 20px; overflow: hidden;
+  border: 2px solid #0f172a; border-radius: 22px;
+  background:
+    radial-gradient(circle at 85% 15%, rgba(244,184,212,.55), transparent 45%),
+    linear-gradient(120deg, #ddf5e8, #dbeafe 60%, #fef9c3);
+  box-shadow: 5px 5px 0 #0f172a;
+}
+.lesson-hero-visual__icon {
+  width: 84px; height: 84px; display: grid; place-items: center;
+  border: 2px solid #0f172a; border-radius: 22px; background: #fff;
+  font-size: 42px; font-weight: 900; color: #176b4b;
+  animation: materials-bob 3s ease-in-out infinite;
+}
+.lesson-hero-visual__bars { display: flex; align-items: flex-end; gap: 8px; height: 96px; }
+.lesson-hero-visual__bars i {
+  width: 26px; border: 2px solid #0f172a; border-radius: 8px 8px 0 0;
+  background: #42b67d; transform-origin: bottom;
+  animation: materials-bar 1.6s ease-in-out infinite alternate;
+}
+.lesson-hero-visual__bars i:nth-child(1) { height: 34%; animation-delay: 0s; }
+.lesson-hero-visual__bars i:nth-child(2) { height: 58%; animation-delay: .15s; background: #38bdf8; }
+.lesson-hero-visual__bars i:nth-child(3) { height: 92%; animation-delay: .3s; background: #f472b6; }
+.lesson-hero-visual__bars i:nth-child(4) { height: 66%; animation-delay: .45s; background: #facc15; }
+.lesson-hero-visual__bars i:nth-child(5) { height: 44%; animation-delay: .6s; }
+.lesson-hero-visual__coin {
+  margin-left: auto; width: 72px; height: 72px; display: grid; place-items: center;
+  border-radius: 50%; border: 3px solid #a16207;
+  background: radial-gradient(circle at 35% 30%, #ffecaa, #f0c350 60%, #c89628);
+  color: #713f12; font-size: 26px; font-weight: 900;
+  animation: probstat-coin-spin 4s ease-in-out infinite;
+}
+.lesson-dialog .lesson-objective,
+.lesson-dialog .lesson-theory,
+.lesson-dialog .lesson-detail-section,
+.lesson-dialog .lesson-practice,
+.lesson-dialog .lesson-calculator {
+  border: 2px solid rgba(15,23,42,.85); border-radius: 18px;
+  padding: 20px; margin-bottom: 18px;
+  animation: materials-fade-up .45s cubic-bezier(.22,1,.36,1) both;
+}
+.lesson-dialog .lesson-feature-links {
+  background: linear-gradient(120deg, rgba(221,245,232,.9), rgba(219,234,254,.85));
+}
+.lesson-dialog .learning-feature-link {
+  display: inline-flex; margin: 6px 8px 6px 0; padding: 12px 18px;
+  border: 2px solid #0f172a; border-radius: 14px; background: #fff;
+  font-weight: 900; box-shadow: 3px 3px 0 #0f172a;
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+.lesson-dialog .learning-feature-link:hover { transform: translateY(-3px); box-shadow: 5px 6px 0 #0f172a; }
+
+html[data-theme="dark"] .materials-group__head {
+  background: linear-gradient(120deg, rgba(23,107,75,.55), rgba(30,58,95,.6));
+  border-color: rgba(221,245,232,.5); box-shadow: 5px 5px 0 rgba(0,0,0,.55);
+}
+html[data-theme="dark"] .materials-group__desc { color: #cbd5e1; }
+html[data-theme="dark"] .lesson-hero-visual { border-color: rgba(221,245,232,.5); }
+
+@keyframes materials-fade-up {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes materials-bob {
+  0%, 100% { transform: translateY(0) rotate(-2deg); }
+  50% { transform: translateY(-7px) rotate(2deg); }
+}
+@keyframes materials-bar {
+  from { transform: scaleY(.72); }
+  to { transform: scaleY(1); }
+}
+@media (max-width: 640px) {
+  .materials-group__head { flex-wrap: wrap; }
+  .materials-group__count { margin-left: 0; }
+  .lesson-hero-visual { flex-wrap: wrap; }
+  .lesson-hero-visual__coin { margin-left: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .materials-group, .materials-group .lesson-card, .lesson-dialog section,
+  .materials-group__icon, .lesson-hero-visual__icon,
+  .lesson-hero-visual__bars i, .lesson-hero-visual__coin { animation: none; }
+}
