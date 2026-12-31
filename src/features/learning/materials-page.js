@@ -1,5 +1,7 @@
 import materialsMarkdown from '../../../materi.md?raw';
 import { calculateMaterial, getCalculatorDefinition } from './materials-math.js';
+import { formatMathMarkup } from '../../utils/math-text.js';
+import { initMaterialsCourseGuide } from './materials-course-guide.js';
 
 const STORAGE_KEY = 'probability-3d-learning-progress';
 const categories = [
@@ -115,40 +117,26 @@ function escapeHtml(value) {
   })[character]);
 }
 
-function formatFormula(value) {
-  return value
-    .replace(/\\frac\{([^{}]*)\}\{([^{}]*)\}/g, '($1)/($2)')
-    .replace(/\\binom\{([^{}]*)\}\{([^{}]*)\}/g, 'C($1, $2)')
-    .replace(/\\binom\s+n\s*k/g, 'C(n, k)')
-    .replace(/\\binom\s*(\d+)\s*(\d+)/g, 'C($1, $2)')
-    .replace(/\\times/g, '×')
-    .replace(/\\cdot/g, '·')
-    .replace(/\\sqrt/g, '√')
-    .replace(/\\leq|\\le/g, '≤')
-    .replace(/\\geq|\\ge/g, '≥')
-    .replace(/\\neq/g, '≠')
-    .replace(/\\approx/g, '≈')
-    .replace(/\\mu/g, 'μ')
-    .replace(/\\sigma/g, 'σ')
-    .replace(/\\bar\{x\}/g, 'x̄')
-    .replace(/\\cap/g, '∩')
-    .replace(/\\cup/g, '∪')
-    .replace(/\\sum/g, 'Σ')
-    .replace(/\\left|\\right/g, '')
-    .replace(/\\quad|\\,/g, ' ');
-}
-
 function renderInline(text) {
-  let html = formatFormula(escapeHtml(text));
+  let html = formatMathMarkup(escapeHtml(text));
   html = html.replace(/`([^`]+)`/g, '<code>$1</code>');
   html = html.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
   return html;
 }
 
+function renderComponents(components) {
+  const entries = components
+    .split(/;\s*|(?<=[.!?])\s+(?=[A-Z0-9])/u)
+    .map((entry) => entry.trim())
+    .filter(Boolean)
+    .map((entry) => entry.replace(/^(.+?)\s+adalah\s+/u, '$1 = '));
+  return `<ul class="lesson-components">${entries.map((entry) => `<li>${formatMathMarkup(escapeHtml(entry))}</li>`).join('')}</ul>`;
+}
+
 function renderMarkdown(markdown) {
   const lines = markdown
     .split(/\r?\n/)
-    .filter((line) => !/^\s*(?:\*\*(?:Kalkulator|Simulasi)\s*[—-]|Tombol:)/i.test(line));
+    .filter((line) => !/^\s*(?:\*\*(?:Kalkulator|Simulasi)\s*[—-]|Tombol:|(?:Input|Tampilkan|Validasi|Jelaskan bahwa|Tekankan bahwa|Sediakan|Pengguna (?:memilih|menentukan)|Simulasikan|Batasi|Tolak)\b)/i.test(line));
   const output = [];
   let paragraph = [];
   let listType = '';
@@ -297,6 +285,7 @@ export function initMaterialsPage() {
   root.innerHTML = `
     <div class="materials-learning">
       <header class="materials-learning__intro">
+        <p class="materials-learning__path"><strong>Jalur belajar yang disarankan:</strong> mulai dari Panduan 10 bab di bagian atas halaman ini secara berurutan, lalu gunakan 26 kartu topik di bawah untuk memperdalam topik tertentu beserta kalkulator dan latihannya.</p>
         <div class="materials-learning__progress" aria-live="polite">
           <strong data-course-progress>0 dari 26 selesai</strong>
         </div>
@@ -340,6 +329,7 @@ export function initMaterialsPage() {
       </dialog>
     </div>
   `;
+  initMaterialsCourseGuide(root.querySelector('.materials-learning__intro'));
 
   const grid = root.querySelector('[data-lesson-grid]');
   const dialog = root.querySelector('.lesson-dialog');
@@ -465,8 +455,8 @@ export function initMaterialsPage() {
       </section>
       <section id="lesson-formula" class="lesson-detail-section">
         <span class="lesson-section-label">RUMUS DAN KOMPONEN</span>
-        <div class="lesson-formula">${escapeHtml(lesson.details.formula)}</div>
-        <p>${escapeHtml(lesson.details.components)}</p>
+        <div class="lesson-formula">${formatMathMarkup(escapeHtml(lesson.details.formula))}</div>
+        ${renderComponents(lesson.details.components)}
       </section>
       <section id="lesson-application" class="lesson-detail-section">
         <span class="lesson-section-label">CONTOH PENERAPAN</span>
