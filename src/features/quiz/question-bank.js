@@ -145,104 +145,22 @@ function generateDice(difficulty) {
 
 
 if (difficulty === 'easy') {
-
-if (difficulty === 'medium') {
-
-  const ranks = [
-    'As', '2', '3', '4', '5', '6', '7',
-    '8', '9', '10', 'Jack', 'Queen', 'King'
-  ];
-
-  const rank = pick(ranks);
-
+  const target = randomInt(1, 6);
   return makeProbabilityQuestion({
-    category: 'cards',
+    category: 'dice',
     difficulty,
-
-    question:
-      `Dari satu dek berisi 52 kartu remi, berapa peluang mengambil kartu bernilai ${rank}?`,
-
-    favorable: 4,
-    total: 52,
-
-    solverPrompt: rank === 'As'
-      ? 'Dari 52 kartu remi, berapa peluang mengambil kartu As?'
-      : null,
-
+    question: `Satu dadu dilempar satu kali. Berapa peluang muncul mata ${target}?`,
+    favorable: 1,
+    total: 6,
+    solverPrompt: `Satu dadu dilempar, berapa peluang muncul mata ${target}?`,
     steps: [
-      'Satu dek kartu remi berisi 52 kartu.',
-      `Terdapat empat kartu dengan nilai ${rank}, masing-masing satu pada setiap jenis.`,
-      'P(A) = 4/52.',
-      'P(A) = 1/13 = 7,69%.'
+      'Satu dadu mempunyai enam kemungkinan hasil: 1, 2, 3, 4, 5, dan 6.',
+      `Hanya satu hasil yang memenuhi, yaitu mata ${target}.`,
+      'P(A) = 1/6.',
+      'P(A) = 16,67%.'
     ]
   });
 }
-
-const ranks = [
-  'As', '2', '3', '4', '5', '6', '7',
-  '8', '9', '10', 'Jack', 'Queen', 'King'
-];
-
-const rank = pick(ranks);
-
-return makeProbabilityQuestion({
-  category: 'cards',
-  difficulty,
-
-  question:
-    `Dua kartu diambil secara berturut-turut tanpa pengembalian dari satu dek 52 kartu. Berapa peluang keduanya mempunyai nilai ${rank}?`,
-
-  favorable: 4 * 3,
-  total: 52 * 51,
-
-  steps: [
-    `Awalnya terdapat empat kartu bernilai ${rank} dari 52 kartu.`,
-    'Peluang pengambilan pertama = 4/52.',
-    'Setelah satu kartu dengan nilai tersebut diambil, tersisa tiga dari 51 kartu.',
-    'Peluang pengambilan kedua = 3/51.',
-    'P(A) = (4/52) × (3/51) = 1/221 = 0,45%.'
-  ]
-});
-
-  const events = [
-    { label: 'merah', count: 26, solver: 'merah' },
-    { label: 'hitam', count: 26, solver: 'hitam' },
-    { label: 'hati', count: 13, solver: null },
-    { label: 'wajik', count: 13, solver: null },
-    { label: 'keriting', count: 13, solver: null },
-    { label: 'sekop', count: 13, solver: 'sekop' },
-    { label: 'As', count: 4, solver: 'As' },
-    { label: 'King', count: 4, solver: null },
-    { label: 'Queen', count: 4, solver: null },
-    { label: 'Jack', count: 4, solver: null },
-    { label: 'kartu bergambar', count: 12, solver: 'bergambar' }
-  ];
-
-  const event = pick(events);
-
-  return makeProbabilityQuestion({
-    category: 'cards',
-    difficulty,
-
-    question:
-      `Dari satu dek berisi 52 kartu remi, berapa peluang mengambil kartu ${event.label}?`,
-
-    favorable: event.count,
-    total: 52,
-
-    solverPrompt: event.solver
-      ? `Dari 52 kartu remi, berapa peluang mengambil kartu ${event.solver}?`
-      : null,
-
-    steps: [
-      'Satu dek kartu remi mempunyai 52 kartu.',
-      `Jumlah kartu ${event.label} adalah ${event.count}.`,
-      `P(A) = ${event.count}/52 = ${fraction(event.count, 52)}.`,
-      `P(A) = ${(event.count / 52 * 100).toFixed(2)}%.`
-    ]
-  });
-}
-
 
   if (difficulty === 'medium') {
 
@@ -934,7 +852,9 @@ function decorateQuestion(question, type) {
   const choices = shuffle([
     {
       value: correct,
-      text: question.answerDisplay,
+      text: question.kind === 'counting'
+        ? question.answerDisplay
+        : `${correct.toFixed(2)}%`,
       correct: true
     },
     ...distractors.slice(0, 3).map(item => ({

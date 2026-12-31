@@ -145,6 +145,11 @@ const routes = [
       secondaryTarget: 'page-dice',
     },
   },
+  {
+    id: 'about',
+    label: 'Tentang',
+    sectionIds: ['about'],
+  },
 ];
 
 function createRouteHero(route) {
@@ -310,6 +315,9 @@ if (main && navLinks.length) {
   if (footer) pages.get('home').appendChild(footer);
   /* Gunakan [...pages.values()] agar tidak duplikat meski ada route ID yang sama */
   main.replaceChildren(...[...pages.values()]);
+
+  routeByTarget.set('controls-guide', 'guide');
+  routeByTarget.set('about-team', 'about');
 
   function getRouteFromHash() {
     const targetId = decodeURIComponent(window.location.hash.slice(1));
