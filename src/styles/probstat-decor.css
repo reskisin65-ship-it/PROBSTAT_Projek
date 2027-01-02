@@ -1052,3 +1052,28 @@ html[data-theme="dark"] .opening-atmosphere__die path:nth-child(3) { fill: #312e
 
   .site-atmosphere__cursor-glow { display: none; }
 }
+
+/* Tombol Tema di navigasi bawah: ikon di atas, tulisan di bawah, tanpa kotak */
+@media (max-width: 1024px) {
+  html[data-active-page] #app > .topbar .mobile-theme-control {
+    display: flex;
+    flex: 1 1 0;
+    min-width: 0;
+    min-height: 50px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    padding: 3px 1px;
+    border: 0;
+    border-radius: 999px;
+    color: #64748b;
+    background: transparent;
+    font: 600 clamp(7px, 2.4vw, 10px)/1.1 'Plus Jakarta Sans', sans-serif;
+    cursor: pointer;
+  }
+  html[data-active-page] #app > .topbar .mobile-theme-control .theme-icon-moon { display: none; }
+  html[data-active-page] #app > .topbar .mobile-theme-control[aria-pressed="true"] .theme-icon-sun { display: none; }
+  html[data-active-page] #app > .topbar .mobile-theme-control[aria-pressed="true"] .theme-icon-moon { display: block; }
+  html[data-theme="dark"][data-active-page] #app > .topbar .mobile-theme-control { color: #94a3b8; }
+}
