@@ -62,7 +62,7 @@ const INTERPRETATION_TIMEOUT_MS = 60_000;
 function isRetryableInterpretationError(error) {
   if (error?.requestStatus === 'configuration_error') return false;
   return error?.retryable === true ||
-    [502, 503, 504].includes(error?.httpStatus);
+    [429, 502, 503, 504].includes(error?.httpStatus);
 }
 
 function wait(durationMs) {
@@ -106,7 +106,7 @@ async function requestInterpretationOnce(question, context = {}, onProgress = ()
     } catch {
       const error = new Error('Server mengirim respons yang tidak valid.');
       error.httpStatus = response.status;
-      error.retryable = [502, 503, 504].includes(response.status);
+      error.retryable = [429, 502, 503, 504].includes(response.status);
       throw error;
     }
 
@@ -114,7 +114,7 @@ async function requestInterpretationOnce(question, context = {}, onProgress = ()
       const error = new Error(result?.error || `Layanan interpretasi AI gagal (HTTP ${response.status}).`);
       error.requestStatus = result?.requestStatus || 'error';
       error.httpStatus = response.status;
-      error.retryable = [502, 503, 504].includes(response.status) &&
+      error.retryable = [429, 502, 503, 504].includes(response.status) &&
         error.requestStatus !== 'configuration_error';
       throw error;
     }
@@ -139,15 +139,36 @@ async function requestInterpretationOnce(question, context = {}, onProgress = ()
   }
 }
 
+const interpretationCache = new Map();
+
+function cacheKeyFor(question, context) {
+  return `${question.trim().toLowerCase().replace(/\s+/g, ' ')}|${JSON.stringify(context)}`;
+}
+
 async function requestInterpretation(question, context = {}, onRetry = () => {}, onProgress = () => {}) {
+  const cacheKey = cacheKeyFor(question, context);
+  if (interpretationCache.has(cacheKey)) return interpretationCache.get(cacheKey);
+  try {
+    const stored = window.sessionStorage.getItem(`probstat-solver:${cacheKey}`);
+    if (stored) {
+      const parsed = JSON.parse(stored);
+      interpretationCache.set(cacheKey, parsed);
+      return parsed;
+    }
+  } catch { /* cache tidak wajib */ }
   let retries = 0;
   const startedAt = Date.now();
 
   while (true) {
     try {
-      return await requestInterpretationOnce(question, context, () => {
+      const result = await requestInterpretationOnce(question, context, () => {
         onProgress({ elapsedSeconds: Math.floor((Date.now() - startedAt) / 1000) });
       });
+      interpretationCache.set(cacheKey, result);
+      try {
+        window.sessionStorage.setItem(`probstat-solver:${cacheKey}`, JSON.stringify(result));
+      } catch { /* cache tidak wajib */ }
+      return result;
     } catch (error) {
       if (!isRetryableInterpretationError(error) || retries >= 2) throw error;
 
