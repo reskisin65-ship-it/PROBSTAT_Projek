@@ -512,6 +512,63 @@ function solveCard(text) {
    5. BALL PROBLEM
 ========================================== */
 
+
+function combinationValue(n, r) {
+  if (r < 0 || r > n) return 0;
+  const k = Math.min(r, n - r);
+  let result = 1;
+  for (let i = 1; i <= k; i += 1) result = (result * (n - k + i)) / i;
+  return Math.round(result);
+}
+
+function solveHypergeometricBalls(text, counts, total) {
+  const drawMatch = text.match(/(?:diambil|mengambil|ambil)\s+(\d+)\s*(?:buah\s*)?bola/);
+  if (!drawMatch) return null;
+  const draw = Number(drawMatch[1]);
+  if (draw < 2 || draw > total) return null;
+  const colors = Object.keys(counts).filter((c) => counts[c] > 0);
+  // Pola campuran: "2 merah 1 biru" sesudah kata peluang
+  const tail = text.slice(text.search(/peluang/));
+  const parts = [...tail.matchAll(/(\d+)\s*(?:bola\s*)?(merah|biru|kuning|putih)/g)]
+    .map((m) => ({ count: Number(m[1]), color: m[2] }));
+  let favorable = null;
+  let label = '';
+  if (parts.length >= 2 && parts.reduce((a, b) => a + b.count, 0) === draw) {
+    favorable = parts.reduce((acc, part) => acc * combinationValue(counts[part.color], part.count), 1);
+    label = parts.map((part) => `${part.count} ${part.color}`).join(' dan ');
+  } else {
+    const exact = tail.match(/tepat\s+(\d+)\s*(?:bola\s*)?(merah|biru|kuning|putih)/);
+    if (!exact) return null;
+    const k = Number(exact[1]);
+    const color = exact[2];
+    favorable = combinationValue(counts[color], k) * combinationValue(total - counts[color], draw - k);
+    label = `tepat ${k} ${color}`;
+    parts.push({ count: k, color });
+  }
+  const denominator = combinationValue(total, draw);
+  if (!denominator) return null;
+  const target = parts[0].color;
+  return createResult({
+    title: 'Peluang pengambilan bola (hipergeometrik)',
+    model: 'balls',
+    favorable,
+    total: denominator,
+    sample: Object.entries(counts).map(([color, count]) => ({ value: `${color}: ${count}`, favorable: color === target })),
+    counts,
+    target,
+    drawCount: draw,
+    replacement: 'without',
+    steps: [
+      `Seluruh bola ada ${total}, diambil ${draw} bola tanpa pengembalian.`,
+      `Banyak cara memilih ${draw} bola dari ${total} adalah C(${total},${draw}) = ${denominator}.`,
+      `Banyak cara mendapatkan ${label} adalah ${favorable}.`,
+      `Peluangnya = ${favorable}/${denominator} = ${simplifyFraction(favorable, denominator)}.`
+    ],
+    description: 'Diagram 2D menampilkan komposisi bola sesuai soal. Warna yang dicari ditandai dalam penjelasan.',
+    summary: `Peluang mendapatkan ${label} adalah ${simplifyFraction(favorable, denominator)}.`
+  });
+}
+
 function solveBalls(text) {
   const counts = {
     merah: 0,
@@ -531,6 +588,9 @@ function solveBalls(text) {
   );
 
   if (total === 0 || total > 30) return null;
+
+  const hypergeometric = solveHypergeometricBalls(text, counts, total);
+  if (hypergeometric) return hypergeometric;
 
   const targetMatch =
     text.match(/keduanya\s+(merah|biru|kuning|putih)/) ||
