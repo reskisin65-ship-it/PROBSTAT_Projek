@@ -1193,3 +1193,141 @@ html[data-theme="dark"] .lesson-page .lesson-section-label { background: #0f172a
   .lesson-page .lesson-calculator { padding: 20px 18px; box-shadow: 4px 4px 0 rgba(15,23,42,.9); }
   .lesson-page .lesson-dialog__body { font-size: 16px; }
 }
+
+/* ===== Kartu kata kunci flip dengan karakter pemegang papan ===== */
+.keyword-flip {
+  display: block;
+  width: min(560px, 100%);
+  margin: 0 auto 26px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  perspective: 1200px;
+  font-family: inherit;
+}
+.keyword-flip__inner {
+  position: relative;
+  display: block;
+  min-height: 300px;
+  transform-style: preserve-3d;
+  transition: transform .65s cubic-bezier(.34, 1.4, .4, 1);
+}
+.keyword-flip.is-flipped .keyword-flip__inner { transform: rotateY(180deg); }
+.keyword-flip__face {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 28px;
+  border: 2px solid #0f172a;
+  border-radius: 22px;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  box-shadow: 7px 7px 0 rgba(15, 23, 42, .9);
+  text-align: center;
+}
+.keyword-flip__front { background: linear-gradient(160deg, #ecfdf5, #e0f2fe 55%, #fce7f3); }
+.keyword-flip__back {
+  background: #0f172a;
+  color: #e2e8f0;
+  transform: rotateY(180deg);
+}
+.keyword-flip__back small { letter-spacing: .18em; font-weight: 800; color: #6ee7b7; }
+.keyword-flip__back strong {
+  font-family: 'DM Mono', 'Courier New', monospace;
+  font-size: clamp(18px, 3.4vw, 26px);
+  line-height: 1.45;
+  color: #ffffff;
+}
+.keyword-flip__back span { font-size: 16px; line-height: 1.6; color: #cbd5e1; }
+.keyword-flip__character { position: relative; display: block; width: 92px; height: 86px; margin-bottom: -6px; }
+.keyword-flip__head {
+  position: absolute; left: 50%; top: 0; width: 62px; height: 62px;
+  transform: translateX(-50%);
+  border: 2px solid #0f172a; border-radius: 50%;
+  background: #fcd9b8;
+}
+.keyword-flip__head::before {
+  content: ''; position: absolute; left: 6px; right: 6px; top: -8px; height: 26px;
+  border: 2px solid #0f172a; border-bottom: 0; border-radius: 999px 999px 0 0;
+  background: #0f172a;
+}
+.keyword-flip__head i {
+  position: absolute; top: 30px; width: 7px; height: 7px; border-radius: 50%; background: #0f172a;
+}
+.keyword-flip__head i:first-child { left: 17px; }
+.keyword-flip__head i:nth-child(2) { right: 17px; }
+.keyword-flip__head b {
+  position: absolute; left: 50%; bottom: 12px; width: 24px; height: 12px;
+  transform: translateX(-50%);
+  border: 2.5px solid #0f172a; border-top: 0; border-radius: 0 0 999px 999px;
+}
+.keyword-flip__body {
+  position: absolute; left: 50%; bottom: 0; width: 84px; height: 34px;
+  transform: translateX(-50%);
+  border: 2px solid #0f172a; border-bottom: 0; border-radius: 22px 22px 0 0;
+  background: #10b981;
+}
+.keyword-flip__sign { display: block; }
+.keyword-flip__sign strong {
+  display: block;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: clamp(38px, 7vw, 56px);
+  font-weight: 950;
+  letter-spacing: -.03em;
+  color: #059669;
+  line-height: 1;
+}
+.keyword-flip__sign small { display: block; margin-top: 8px; font-size: 16px; font-weight: 700; color: #334155; }
+.keyword-flip__hand {
+  position: absolute; top: 56%; width: 20px; height: 52px;
+  border: 2px solid #0f172a; border-radius: 8px;
+  background: repeating-linear-gradient(180deg, #f2b98a 0 10px, #e8a878 10px 13px);
+}
+.keyword-flip__hand--left { left: -11px; }
+.keyword-flip__hand--right { right: -11px; }
+.keyword-flip:hover .keyword-flip__inner { transition-duration: .5s; }
+.keyword-flip:focus-visible { outline: 3px solid #38bdf8; outline-offset: 4px; border-radius: 22px; }
+
+/* ===== Hover liquid fill cepat, menuang dari atas seperti tombol referensi ===== */
+.btn, .learning-feature-link, .category-filter, .lesson-page__back,
+.practice-form button, .materials-group .lesson-card {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  transition: color .22s ease, transform .18s ease, box-shadow .18s ease;
+}
+.btn::before, .learning-feature-link::before, .category-filter::before,
+.lesson-page__back::before, .practice-form button::before,
+.materials-group .lesson-card::before {
+  content: '';
+  position: absolute;
+  left: -10%; right: -10%; top: -8px;
+  height: calc(100% + 24px);
+  z-index: -1;
+  background:
+    radial-gradient(circle at 12px -4px, transparent 11px, #0f172a 12px) 0 0 / 26px 18px repeat-x,
+    linear-gradient(#0f172a, #0f172a);
+  background-position: 0 -30px, 0 -140%;
+  background-repeat: repeat-x, no-repeat;
+  transform: translateY(-112%);
+  transition: transform .34s cubic-bezier(.5, 0, .2, 1);
+  pointer-events: none;
+}
+.btn:hover::before, .learning-feature-link:hover::before, .category-filter:hover::before,
+.lesson-page__back:hover::before, .practice-form button:hover::before,
+.materials-group .lesson-card:hover::before { transform: translateY(0); }
+.btn:hover, .learning-feature-link:hover, .category-filter:hover,
+.lesson-page__back:hover, .practice-form button:hover { color: #ffffff; }
+.materials-group .lesson-card:hover { color: #ffffff; }
+.materials-group .lesson-card:hover :is(.lesson-card__title, .lesson-card__summary, .lesson-card__status, .lesson-card__number) { color: #ffffff; }
+@media (prefers-reduced-motion: reduce) {
+  .keyword-flip__inner { transition: none; }
+  .btn::before, .learning-feature-link::before, .category-filter::before,
+  .lesson-page__back::before, .practice-form button::before,
+  .materials-group .lesson-card::before { transition: none; }
+}

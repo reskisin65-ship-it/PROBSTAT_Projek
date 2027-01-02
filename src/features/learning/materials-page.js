@@ -487,6 +487,28 @@ export function initMaterialsPage() {
     window.scrollTo({ top: 0 });
     const calculator = calculatorMarkup(lesson.number);
     article.innerHTML = `
+      <button class="keyword-flip" type="button" aria-pressed="false" aria-label="Kartu kata kunci, pencet untuk membalik">
+        <span class="keyword-flip__inner">
+          <span class="keyword-flip__face keyword-flip__front">
+            <span class="keyword-flip__character" aria-hidden="true">
+              <span class="keyword-flip__head"><i></i><i></i><b></b></span>
+              <span class="keyword-flip__body"></span>
+            </span>
+            <span class="keyword-flip__sign">
+              <strong>PROBSTAT</strong>
+              <small>Pencet buat lihat rumus kunci</small>
+            </span>
+            <span class="keyword-flip__hand keyword-flip__hand--left" aria-hidden="true"></span>
+            <span class="keyword-flip__hand keyword-flip__hand--right" aria-hidden="true"></span>
+          </span>
+          <span class="keyword-flip__face keyword-flip__back">
+            <small>RUMUS KUNCI</small>
+            <strong>${escapeHtml(lesson.details.formula)}</strong>
+            <span>${escapeHtml(lesson.summary)}</span>
+            <small>Pencet lagi buat balik</small>
+          </span>
+        </span>
+      </button>
       <section class="lesson-hero-visual" aria-hidden="true">
         <span class="lesson-hero-visual__icon">${lesson.category.icon}</span>
         <span class="lesson-hero-visual__bars"><i></i><i></i><i></i><i></i><i></i></span>
@@ -695,6 +717,12 @@ export function initMaterialsPage() {
   });
 
   root.addEventListener('click', (event) => {
+    const flip = event.target.closest('.keyword-flip');
+    if (flip) {
+      const flipped = flip.classList.toggle('is-flipped');
+      flip.setAttribute('aria-pressed', String(flipped));
+      return;
+    }
     if (event.target.closest('.learning-feature-link')) {
       closeLessonPage();
       return;
