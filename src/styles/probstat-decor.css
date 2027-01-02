@@ -1077,3 +1077,119 @@ html[data-theme="dark"] .opening-atmosphere__die path:nth-child(3) { fill: #312e
   html[data-active-page] #app > .topbar .mobile-theme-control[aria-pressed="true"] .theme-icon-moon { display: block; }
   html[data-theme="dark"][data-active-page] #app > .topbar .mobile-theme-control { color: #94a3b8; }
 }
+
+/* ===== Halaman materi: tampilan baca yang rapi dan estetik ===== */
+.lesson-page { max-width: 860px; }
+.lesson-page__header h2 {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: clamp(34px, 5.5vw, 54px);
+  letter-spacing: -0.02em;
+}
+.lesson-page .lesson-dialog__body { font-size: 17px; line-height: 1.75; }
+.lesson-page .lesson-objective,
+.lesson-page .lesson-theory,
+.lesson-page .lesson-detail-section,
+.lesson-page .lesson-practice,
+.lesson-page .lesson-calculator {
+  margin: 0 0 22px;
+  padding: 26px 30px;
+  border: 2px solid #0f172a;
+  border-radius: 20px;
+  background: #ffffff;
+  box-shadow: 6px 6px 0 rgba(15, 23, 42, .9);
+}
+.lesson-page .lesson-objective { border-top: 8px solid #10b981; background: #f2fbf5; }
+.lesson-page .lesson-feature-links { border-top: 8px solid #38bdf8; background: #f0f9ff; }
+.lesson-page .lesson-theory { border-top: 8px solid #0f172a; }
+.lesson-page .lesson-detail-section { border-top: 8px solid #f472b6; }
+.lesson-page .lesson-practice { border-top: 8px solid #facc15; background: #fffbeb; }
+.lesson-page .lesson-section-label {
+  display: inline-block;
+  margin-bottom: 14px;
+  padding: 4px 12px;
+  border: 1.5px solid #0f172a;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #0f172a;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+.lesson-page .lesson-theory p,
+.lesson-page .lesson-objective p,
+.lesson-page .lesson-detail-section p { margin: 0 0 14px; }
+.lesson-page .lesson-theory ul,
+.lesson-page .lesson-theory ol { margin: 0 0 14px; padding-left: 22px; }
+.lesson-page .lesson-theory li { margin-bottom: 6px; }
+.lesson-page .lesson-formula {
+  margin: 16px 0;
+  padding: 18px 20px;
+  border-radius: 14px;
+  background: #0f172a;
+  color: #a7f3d0;
+  font-family: 'DM Mono', 'Courier New', monospace;
+  font-size: clamp(16px, 2.6vw, 21px);
+  font-weight: 700;
+  text-align: center;
+  overflow-x: auto;
+}
+.lesson-page .lesson-components {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 10px;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.lesson-page .lesson-components li {
+  padding: 12px 14px;
+  border: 1.5px solid rgba(15, 23, 42, .16);
+  border-radius: 12px;
+  background: #f8fafc;
+  font-size: 15px;
+  line-height: 1.55;
+}
+.lesson-page .learning-feature-link {
+  border: 2px solid #0f172a;
+  border-radius: 999px;
+  background: #ffffff;
+  box-shadow: 3px 3px 0 #0f172a;
+  font-weight: 800;
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+.lesson-page .learning-feature-link:hover { transform: translate(-2px, -2px); box-shadow: 5px 5px 0 #0f172a; }
+.lesson-page .practice-form input {
+  padding: 12px 16px;
+  border: 2px solid #0f172a;
+  border-radius: 12px;
+  font-size: 16px;
+}
+.lesson-page .practice-form button {
+  padding: 12px 22px;
+  border: 2px solid #0f172a;
+  border-radius: 12px;
+  box-shadow: 3px 3px 0 #0f172a;
+  font-weight: 800;
+  cursor: pointer;
+}
+html[data-theme="dark"] .lesson-page .lesson-objective,
+html[data-theme="dark"] .lesson-page .lesson-theory,
+html[data-theme="dark"] .lesson-page .lesson-detail-section,
+html[data-theme="dark"] .lesson-page .lesson-practice,
+html[data-theme="dark"] .lesson-page .lesson-calculator {
+  border-color: rgba(226, 232, 240, .85);
+  background: #12233c;
+  box-shadow: 6px 6px 0 rgba(0, 0, 0, .55);
+  color: #e2e8f0;
+}
+html[data-theme="dark"] .lesson-page .lesson-components li { background: rgba(255,255,255,.06); border-color: rgba(226,232,240,.2); }
+html[data-theme="dark"] .lesson-page .lesson-section-label { background: #0f172a; color: #a7f3d0; border-color: rgba(226,232,240,.6); }
+@media (max-width: 640px) {
+  .lesson-page .lesson-objective,
+  .lesson-page .lesson-theory,
+  .lesson-page .lesson-detail-section,
+  .lesson-page .lesson-practice,
+  .lesson-page .lesson-calculator { padding: 20px 18px; box-shadow: 4px 4px 0 rgba(15,23,42,.9); }
+  .lesson-page .lesson-dialog__body { font-size: 16px; }
+}
