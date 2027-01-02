@@ -126,6 +126,9 @@ Sediakan pilihan independen atau dependen. Mode independen meminta P(A) dan P(B)
 
 Tombol: `Coba Kalkulator Peluang Irisan`.
 
+**Contoh soal:** koin dan dadu dilempar bersamaan. Berapa peluang muncul Angka pada koin dan mata 6 pada dadu?
+Penyelesaian: kedua percobaan independen, jadi kalikan peluangnya: 1/2 × 1/6 = 1/12 ≈ 0,0833 atau 8,33%.
+
 ## 6. Peluang Bersyarat
 
 Peluang bersyarat adalah peluang suatu kejadian ketika informasi bahwa kejadian lain sudah terjadi telah diketahui.
@@ -314,6 +317,9 @@ Input μ, σ, dan batas x. Pilihan peluang: P(X≤x), P(X≥x), atau P(a≤X≤b
 
 Tombol: `Coba Kalkulator Distribusi Normal`.
 
+**Contoh soal:** nilai ujian berdistribusi Normal dengan mean 70 dan simpangan baku 10. Berapa peluang nilai di atas 85?
+Penyelesaian: ubah ke skor Z, Z = (85 − 70)/10 = 1,5. Peluang Z di atas 1,5 adalah sekitar 0,0668, jadi peluangnya 6,68%.
+
 ## 15. Distribusi Rata-Rata Sampel dan Standard Error
 
 Rata-rata sampel (X̄) adalah rata-rata dari data yang diambil sebagai sampel. Jika populasi normal, rata-rata sampel juga mengikuti distribusi Normal. Pusatnya sama dengan rata-rata populasi (μ), tetapi penyebarannya lebih kecil.
@@ -337,6 +343,9 @@ Input μ, σ, n, dan batas nilai rata-rata sampel. Tampilkan SE, Z-score, peluan
 
 Tombol: `Coba Kalkulator Rata-Rata Sampel`.
 
+**Contoh soal:** panjang baut Normal dengan mean 50 mm dan simpangan baku 2 mm. Diambil 16 baut. Berapa peluang rata-ratanya di atas 50,75 mm?
+Penyelesaian: standard error = 2/√16 = 0,5. Skor Z = (50,75 − 50)/0,5 = 1,5. Peluangnya sekitar 6,68%.
+
 ## 16. Pendekatan Binomial dengan Normal
 
 Jika X~Binomial(n,p), untuk n cukup besar dan p tidak terlalu dekat 0 atau 1, distribusi binomial dapat didekati dengan normal:
@@ -357,6 +366,9 @@ Input n, p, batas kejadian. Pilihan tepat/kurang dari/lebih dari/interval. Tampi
 
 Tombol: `Coba Kalkulator Pendekatan Normal`.
 
+**Contoh soal:** 200 transaksi, peluang gagal 0,10. Berapa peluang sedikitnya 25 transaksi gagal?
+Penyelesaian: mean = 200×0,10 = 20, simpangan baku = √(200×0,10×0,90) ≈ 4,24. Dengan koreksi kontinuitas, P(X≥25) ≈ P(Y>24,5). Skor Z = (24,5−20)/4,24 ≈ 1,06, peluangnya sekitar 14,4%.
+
 ---
 
 # BAGIAN C — STATISTIKA DESKRIPTIF
@@ -373,6 +385,8 @@ Statistika mempelajari cara mengumpulkan, mengolah, menganalisis, menafsirkan, d
 Input sekumpulan angka. Tampilkan jumlah data, minimum, maksimum, data terurut, dan ringkasan awal.
 
 Tombol: `Coba Analisis Data`.
+
+**Contoh:** rata-rata nilai UTS 40 mahasiswa satu kelas adalah statistika deskriptif, karena hanya merangkum data yang ada. Menduga rata-rata seluruh mahasiswa kampus dari 40 mahasiswa itu adalah statistika inferensial.
 
 ## 18. Mean (Rata-rata)
 
@@ -411,6 +425,9 @@ Tampilkan frekuensi setiap nilai, semua nilai dengan frekuensi tertinggi, dan ke
 
 Tombol: `Coba Kalkulator Modus`.
 
+**Contoh soal:** ukuran sepatu terjual: 38, 39, 39, 40, 41. Berapa modusnya?
+Penyelesaian: 39 muncul dua kali, paling sering, jadi modus = 39.
+
 ## 21. Jangkauan (Range)
 
 Range adalah selisih nilai maksimum dan minimum.
@@ -444,6 +461,9 @@ Tampilkan data terurut, Q1, Q2, Q3, IQR, metode kuartil, dan box plot.
 
 Tombol: `Coba Kalkulator Kuartil`.
 
+**Contoh soal:** data 1, 2, 3, 4, 5, 6, 7, 8. Berapa IQR-nya?
+Penyelesaian: Q1 = 2,5 dan Q3 = 6,5, jadi IQR = 6,5 − 2,5 = 4.
+
 ## 23. Varians
 
 Varians mengukur penyebaran data dari mean dengan menghitung rata-rata kuadrat selisih.
@@ -467,6 +487,9 @@ Input data dan pilih populasi/sampel. Tampilkan mean, selisih tiap data dari mea
 
 Tombol: `Coba Kalkulator Varians`.
 
+**Contoh soal:** data 4, 6, 8, 10, 12. Berapa varians sampelnya?
+Penyelesaian: mean = 8. Kuadrat selisihnya 16+4+0+4+16 = 40. Varians sampel = 40/(5−1) = 10.
+
 ## 24. Standar Deviasi
 
 Standar deviasi adalah akar kuadrat varians. Nilainya menggunakan satuan yang sama dengan data asli. Nilai kecil menunjukkan data cenderung dekat mean; nilai besar menunjukkan data lebih menyebar.
@@ -480,6 +503,9 @@ s=\sqrt{\frac{\sum(x_i-\bar{x})^2}{n-1}}
 Input data dan pilih populasi/sampel. Tampilkan mean, varians, proses akar kuadrat, standar deviasi, dan interpretasi sederhana.
 
 Tombol: `Coba Kalkulator Standar Deviasi`.
+
+**Contoh soal:** dari contoh varians sampel 10 di atas, berapa simpangan bakunya?
+Penyelesaian: simpangan baku = √10 ≈ 3,16, satuannya sama dengan data asli.
 
 ## 25. Skewness (Kemencengan)
 
@@ -495,6 +521,8 @@ Input data. Tampilkan nilai skewness, metode, interpretasi, histogram, serta per
 
 Tombol: `Coba Kalkulator Skewness`.
 
+**Contoh:** waktu menyelesaikan tugas kebanyakan singkat, tetapi beberapa orang sangat lama. Ekornya panjang ke kanan, jadi skewness-nya positif. Data 1, 2, 3, 4, 5 simetris, skewness-nya 0.
+
 ---
 
 # BAGIAN D — SIMULASI
@@ -506,6 +534,8 @@ Simulasi menirukan percobaan menggunakan program. Hasil percobaan acak dapat ber
 Sediakan simulasi koin, dadu, dua dadu, kartu, dan pengambilan bola dari kotak. Pengguna memilih jumlah percobaan. Tampilkan animasi hasil, tabel frekuensi, grafik batang, peluang empiris, peluang teoretis, dan perbandingan keduanya.
 
 Tombol: `Mulai Simulasi Acak`.
+
+**Contoh:** lempar dadu 600 kali dengan simulasi, catat berapa kali mata 6 muncul. Frekuensi relatifnya dibandingkan dengan peluang teori 1/6. Hasilnya mendekati 100 kali, tetapi tidak harus tepat 100.
 
 ## 27. Teorema Bayes
 

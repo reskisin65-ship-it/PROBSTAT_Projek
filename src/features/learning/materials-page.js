@@ -510,12 +510,12 @@ export function initMaterialsPage() {
         ${renderMarkdown(lesson.markdown)}
       </section>
       <section id="lesson-formula" class="lesson-detail-section">
-        <span class="lesson-section-label">RUMUS DAN KOMPONEN</span>
+        <span class="lesson-section-label">RUMUS DAN ARTI TIAP SIMBOL</span>
         <div class="lesson-formula">${formatMathMarkup(escapeHtml(lesson.details.formula))}</div>
         ${renderComponents(lesson.details.components)}
       </section>
       <section id="lesson-application" class="lesson-detail-section">
-        <span class="lesson-section-label">CONTOH PENERAPAN</span>
+        <span class="lesson-section-label">CONTOH SOAL DAN PENYELESAIAN</span>
         <p>${escapeHtml(lesson.details.application)}</p>
       </section>
       ${calculator}
