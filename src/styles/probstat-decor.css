@@ -1350,3 +1350,14 @@ html[data-theme="dark"] .lesson-page .lesson-section-label { background: #0f172a
   z-index: -1;
 }
 .keyword-flip__sign { margin-top: 10px; }
+
+/* Proporsi karakter mengikuti referensi: kepala besar relatif terhadap papan */
+.keyword-flip { margin-top: 215px; }
+.keyword-flip__character { width: 305px; top: -198px; }
+.keyword-flip__hand { width: 26px; height: 68px; top: 52%; }
+.keyword-flip__hand--left { left: -14px; }
+.keyword-flip__hand--right { right: -14px; }
+@media (max-width: 640px) {
+  .keyword-flip { margin-top: 160px; }
+  .keyword-flip__character { width: 225px; top: -146px; }
+}
