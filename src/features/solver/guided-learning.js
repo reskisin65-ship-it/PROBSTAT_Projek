@@ -57,191 +57,39 @@ if (Object.values(ui).every(Boolean)) {
       known.push(`${count} dadu, masing-masing memiliki 6 sisi.`);
     }
     if (problem.model === 'balls' && problem.counts) {
-      for (const [color, count] of Object.entries(problem.counts)) {
-        if (count > 0) known.push(`${count} bola ${color}.`);
-      }
-    }
-    if (Number.isFinite(problem.total)) {
-      known.push(`Ruang sampel berisi ${problem.total} kemungkinan hasil.`);
-    }
-    if (Number.isFinite(problem.favorable)) {
-      known.push(`${problem.favorable} hasil memenuhi kejadian.`);
-    }
-    return known.length ? known : [problem.description || problem.title];
-  }
-
-  function getAsked(problem) {
-    return problem.aiSolution?.asked ||
-      problem.interpretation?.interpretation ||
-      problem.description ||
-      `Menentukan ${problem.title}.`;
-  }
-
-  function getFormula(problem) {
-    if (problem.aiSolution) return problem.aiSolution.formula;
-    if (problem.kind === 'counting') return `${problem.formula} = ${problem.answerValue}`;
-    if (problem.kind === 'binomial') return problem.formula;
-    return `${problem.favorable}/${problem.total} = ${problem.fraction} = ${problem.percentage.toFixed(2)}%`;
-  }
-
-  function getAnswer(problem) {
-    return problem.aiSolution?.answer ||
-      (problem.kind === 'counting'
-        ? `${problem.answerValue} ${problem.answerLabel}`
-        : `${problem.fraction} (${problem.percentage.toFixed(2)}%)`);
-  }
-
-  function getSlides(problem) {
-    if (problem.aiSolution) {
-      const solution = problem.aiSolution;
-      return [
-        {
-          title: 'Identifikasi soal',
-          description: solution.asked,
-          math: solution.analysis,
-          note: 'Kenali dulu jenis soalnya: objek apa, kejadian apa, dan cara apa yang dipakai.',
-          caption: 'Langkah 1: Kenali jenis dan isi soal.',
-          content: { type: 'text', text: solution.asked }
-        },
-        {
-          title: 'Diketahui',
-          description: 'Data yang tertulis pada soal dan digunakan dalam perhitungan.',
-          math: solution.known.join(' · '),
-          note: 'Pastikan setiap angka dan informasi berasal dari soal, bukan asumsi tambahan.',
-          caption: 'Langkah 2: Catat semua informasi yang diketahui.',
-          content: { type: 'list', items: solution.known }
-        },
-        {
-          title: 'Ditanyakan',
-          description: solution.asked,
-          math: 'Tentukan kejadian atau nilai peluang yang diminta.',
-          note: 'Kejadian yang ditanyakan menjadi fokus pembilang atau parameter pada rumus.',
-          caption: 'Langkah 3: Kenali dengan tepat apa yang harus dicari.',
-          content: { type: 'text', text: solution.asked }
-        },
-        {
-          title: 'Rumus dan arti komponennya',
-          description: 'Rumus yang dipakai beserta arti tiap simbol dan angka di dalamnya.',
-          math: solution.formula,
-          note: 'Setiap simbol pada rumus harus bisa kamu sebutkan artinya dari data soal.',
-          caption: 'Langkah 4: Pahami rumus dan komponennya.',
-          content: { type: 'list', items: [solution.formula, solution.analysis] }
-        },
-        {
-          title: 'Pengerjaan langkah demi langkah',
-          description: solution.analysis,
-          math: solution.formula,
-          note: 'Ikuti urutan langkah dan periksa kembali substitusi angka ke dalam rumus.',
-          caption: 'Langkah 5: Kerjakan berurutan sampai jawaban.',
-          content: { type: 'list', items: solution.steps }
-        },
-        {
-          title: 'Jawaban dan kesimpulan',
-          description: solution.conclusion,
-          math: solution.answer,
-          note: 'Jawaban akhir harus menjawab pertanyaan dengan satuan atau bentuk peluang yang sesuai.',
-          caption: 'Langkah 6: Simpulkan hasilnya.',
-          content: { type: 'result', items: [solution.formula, solution.answer, solution.conclusion] }
-        }
-      ];
-    }
-
-    const analysis = problem.steps?.length > 1
-      ? problem.steps.slice(0, -1)
-      : [problem.summary];
-    return [
-      {
-        title: 'Identifikasi soal',
-        description: getAsked(problem),
-        math: problem.summary,
-        note: 'Kenali dulu jenis soalnya: objek apa, kejadian apa, dan cara apa yang dipakai.',
-        caption: 'Langkah 1: Kenali jenis dan isi soal.',
-        content: { type: 'text', text: getAsked(problem) }
-      },
-      {
-        title: 'Diketahui',
-        description: `Informasi utama pada soal: ${problem.title.toLowerCase()}.`,
-        math: getKnown(problem).join(' · '),
-        note: 'Kumpulkan data yang diketahui sebelum memilih rumus.',
-        caption: 'Langkah 2: Baca data pada soal.',
-        content: { type: 'list', items: getKnown(problem) }
-      },
-      {
-        title: 'Ditanyakan',
-        description: getAsked(problem),
-        math: 'Tentukan kejadian yang ingin dihitung.',
-        note: 'Bedakan kejadian yang ditanyakan dari seluruh hasil yang mungkin.',
-        caption: 'Langkah 3: Tentukan kejadian yang dicari.',
-        content: { type: 'text', text: getAsked(problem) }
-      },
-      {
-        title: 'Rumus dan arti komponennya',
-        description: 'Peluang adalah hasil yang memenuhi kejadian dibagi seluruh kemungkinan. Angka atas adalah banyak hasil yang memenuhi kejadian, angka bawah adalah ruang sampel.',
-        math: getFormula(problem),
-        note: 'Pembilang dari kejadian yang ditanyakan, penyebut dari seluruh hasil yang mungkin.',
-        caption: 'Langkah 4: Pahami rumus dan komponennya.',
-        content: { type: 'list', items: [`Hasil memenuhi kejadian: ${problem.favorable}`, `Seluruh kemungkinan: ${problem.total}`, getFormula(problem)] }
-      },
-      {
-        title: 'Pengerjaan langkah demi langkah',
-        description: analysis.join(' '),
-        math: getFormula(problem),
-        note: 'Bandingkan banyak hasil yang memenuhi kejadian dengan ruang sampel.',
-        caption: 'Langkah 5: Kerjakan berurutan sampai jawaban.',
-        content: { type: 'list', items: analysis }
-      },
-      {
-        title: 'Jawaban dan kesimpulan',
-        description: problem.summary,
-        math: getAnswer(problem),
-        note: 'Peluang adalah perbandingan hasil yang memenuhi kejadian terhadap seluruh kemungkinan.',
-        caption: 'Langkah 6: Tafsirkan jawaban akhir.',
-        content: { type: 'result', items: [getFormula(problem), getAnswer(problem), problem.summary] }
-      }
-    ];
-  }
-
-  function addObjects(problem, slideIndex, container) {
-    const visualItems = problem.aiSolution?.visualization?.items;
-    if (visualItems?.length) {
-      const grid = element('div', 'guided-object-grid');
-      for (const item of visualItems) {
-        const card = element('div', `guided-object-card${item.favorable && slideIndex >= 3 ? ' favorable' : ''}`);
-        const pile = element('div', 'guided-object-pile');
-        const shown = Math.min(item.count, 36);
-        for (let i = 0; i < shown; i += 1) {
-          const shape = element('span', `guided-object-shape shape-${item.shape}`);
-          shape.style.backgroundColor = COLORS[item.color] || COLORS.neutral;
-          if (item.color === 'white') shape.classList.add('light-object');
-          shape.setAttribute('aria-hidden', 'true');
-          pile.appendChild(shape);
-        }
-        const label = element('strong', '', item.label);
-        const count = element('small', '', item.count > shown ? `${item.count} (ditampilkan ${shown})` : `Jumlah: ${item.count}`);
-        card.append(pile, label, count);
-        grid.appendChild(card);
-      }
-      container.appendChild(grid);
-      return;
-    }
-
-    if (problem.model === 'balls' && problem.counts) {
-      const grid = element('div', 'guided-object-grid');
+      const wrap = element('div', 'guided-mixed-wrap');
+      const pile = element('div', 'guided-object-pile guided-mixed-pile');
+      let totalBalls = 0;
+      let favorableBalls = 0;
       for (const [color, count] of Object.entries(problem.counts)) {
         if (!count) continue;
-        const card = element('div', `guided-object-card${color === problem.target && slideIndex >= 3 ? ' favorable' : ''}`);
-        const pile = element('div', 'guided-object-pile');
-        for (let i = 0; i < Math.min(count, 36); i += 1) {
-          const shape = element('span', 'guided-object-shape shape-sphere');
+        totalBalls += count;
+        if (color === problem.target) favorableBalls += count;
+        for (let i = 0; i < Math.min(count, 60); i += 1) {
+          const shape = element('span', `guided-object-shape shape-sphere${color === problem.target && slideIndex >= 3 ? ' circled' : ''}`);
           shape.style.backgroundColor = COLORS[color] || COLORS.neutral;
           if (color === 'putih') shape.classList.add('light-object');
           shape.setAttribute('aria-hidden', 'true');
           pile.appendChild(shape);
         }
-        card.append(pile, element('strong', '', color), element('small', '', `${count} bola`));
-        grid.appendChild(card);
       }
-      container.appendChild(grid);
+      wrap.appendChild(pile);
+      const legend = element('div', 'guided-mixed-legend');
+      for (const [color, count] of Object.entries(problem.counts)) {
+        if (!count) continue;
+        const item = element('span', 'guided-legend-item');
+        const dot = element('i', '');
+        dot.style.backgroundColor = COLORS[color] || COLORS.neutral;
+        item.append(dot, document.createTextNode(`${count} bola ${color}`));
+        legend.appendChild(item);
+      }
+      wrap.appendChild(legend);
+      if (slideIndex >= 3 && totalBalls > 0) {
+        const pct = (favorableBalls / totalBalls * 100).toFixed(2).replace(/\.00$/, '');
+        wrap.appendChild(element('div', 'guided-mixed-count',
+          `Yang dilingkari ada ${favorableBalls} dari ${totalBalls} bola, jadi peluangnya ${favorableBalls}/${totalBalls} = ${pct}%`));
+      }
+      container.appendChild(wrap);
       return;
     }
 
