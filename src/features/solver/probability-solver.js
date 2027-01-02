@@ -522,7 +522,7 @@ function combinationValue(n, r) {
 }
 
 function solveHypergeometricBalls(text, counts, total) {
-  const drawMatch = text.match(/(?:diambil|mengambil|ambil)\s+(\d+)\s*(?:buah\s*)?bola/);
+  const drawMatch = text.match(/(?:diambil|mengambil|ambil)\s+(\d+)\s*(?:buah\s*)?(?:bola|kelereng)/);
   if (!drawMatch) return null;
   const draw = Number(drawMatch[1]);
   if (draw < 2 || draw > total) return null;
@@ -578,7 +578,7 @@ function solveBalls(text) {
   };
   for (const color of Object.keys(counts)) {
     counts[color] = Number(
-      text.match(new RegExp(`(\\d+)\\s*(?:buah\\s*)?bola\\s*${color}`))?.[1] || 0
+      text.match(new RegExp(`(\\d+)\\s*(?:buah\\s*)?(?:bola|kelereng)\\s*${color}`))?.[1] || 0
     );
   }
 
@@ -694,9 +694,9 @@ function solveBalls(text) {
 
 
 function solveGenericHypergeometric(text) {
-  const pop = text.match(/dari\s+(\d+)\s+(produk|siswa|orang|barang)(?:\s+ada)?\s+(\d+)\s+(cacat|perempuan|rusak|baik)/);
+  const pop = text.match(/(?:dari|ada|terdapat|sebanyak)\s+(\d+)\s+(produk|siswa|orang|barang|item|unit)(?:\s+ada)?\s+(\d+)\s+(cacat|perempuan|rusak|baik|laki laki|pria|wanita)/) || text.match(/(\d+)\s+(produk|siswa|orang|barang)(?:\s+ada)?\s+(\d+)\s+(cacat|perempuan|rusak|baik)/);
   const draw = text.match(/(?:diambil|dipilih)\s+(\d+)/);
-  const exact = text.match(/tepat\s+(\d+)\s+(cacat|perempuan|rusak|baik)/);
+  const exact = text.match(/tepat\s+(\d+)\s+(cacat|perempuan|rusak|baik|laki laki|pria|wanita)/);
   if (!pop || !draw || !exact) return null;
   const total = Number(pop[1]);
   const special = Number(pop[3]);
@@ -772,7 +772,7 @@ if (conditionalResult) {
     };
   }
 
-  if (text.includes('bola')) {
+  if (text.includes('bola') || text.includes('kelereng')) {
     return solveBalls(text) || {
       error:
         'Informasi bola belum lengkap. Cantumkan jumlah bola merah, biru, kuning, putih, dan warna yang ingin dicari.'
