@@ -507,6 +507,110 @@ Sediakan simulasi koin, dadu, dua dadu, kartu, dan pengambilan bola dari kotak. 
 
 Tombol: `Mulai Simulasi Acak`.
 
+## 27. Teorema Bayes
+
+Teorema Bayes dipakai untuk memperbarui peluang setelah ada informasi baru: hasil sudah diketahui, lalu ditanya peluang asal atau penyebabnya.
+
+\[
+P(A|B)=\frac{P(B|A)\cdot P(A)}{P(B)}
+\]
+
+`P(A)` adalah peluang awal A, `P(B|A)` peluang B jika A terjadi, dan `P(B)` peluang total B dari semua kemungkinan asal.
+
+**Contoh:** gudang menyimpan barang dari pemasok X (50%, cacat 1%), Y (30%, cacat 2%), dan Z (20%, cacat 3%). Peluang barang cacat adalah 0,5×0,01 + 0,3×0,02 + 0,2×0,03 = 0,017. Jika barang ternyata cacat, peluang berasal dari Z adalah 0,006/0,017 ≈ 0,353 atau 35,3%.
+
+## 28. Distribusi Multinomial
+
+Distribusi multinomial adalah perluasan Binomial untuk hasil dengan lebih dari dua kategori. Percobaan dilakukan n kali secara independen, dan peluang tiap kategori tetap.
+
+\[
+P=\frac{n!}{x_1!x_2!\cdots x_k!}p_1^{x_1}p_2^{x_2}\cdots p_k^{x_k}
+\]
+
+**Contoh:** 6 mahasiswa memilih motor (0,5), mobil (0,2), atau angkutan umum (0,3). Peluang tepat 3 motor, 2 mobil, dan 1 angkutan umum adalah 6!/(3!2!1!) × 0,5³ × 0,2² × 0,3 = 0,09 atau 9%.
+
+## 29. Distribusi Hipergeometrik
+
+Distribusi hipergeometrik dipakai saat mengambil sampel tanpa pengembalian dari populasi terbatas, sehingga peluang berubah setiap pengambilan.
+
+\[
+P(X=x)=\frac{C(K,x)\cdot C(N-K,n-x)}{C(N,n)}
+\]
+
+`N` adalah ukuran populasi, `K` banyak anggota kategori sukses, `n` banyak yang diambil, dan `x` banyak sukses yang terambil.
+
+**Contoh:** kotak berisi 10 komponen, 4 di antaranya cacat. Diambil 3 tanpa pengembalian. Peluang tepat 2 cacat adalah C(4,2)C(6,1)/C(10,3) = 36/120 = 0,30 atau 30%.
+
+## 30. Distribusi Geometrik
+
+Distribusi geometrik menghitung banyak percobaan sampai sukses pertama terjadi. Setiap percobaan independen dengan peluang sukses p yang tetap.
+
+\[
+P(X=x)=(1-p)^{x-1}p
+\]
+
+**Contoh:** peluang sensor berhasil mengirim data adalah 0,2 tiap percobaan. Peluang sukses pertama terjadi pada percobaan ke-4 adalah 0,8³ × 0,2 = 0,1024 atau 10,24%.
+
+## 31. Distribusi Binomial Negatif
+
+Distribusi binomial negatif menghitung banyak percobaan sampai sukses ke-k terjadi. Ini perluasan distribusi geometrik yang berhenti pada sukses pertama.
+
+\[
+P(X=x)=C(x-1,k-1)p^k(1-p)^{x-k}
+\]
+
+**Contoh:** peluang sukses tiap percobaan 0,4. Peluang sukses ke-3 terjadi tepat pada percobaan ke-7 adalah C(6,2) × 0,4³ × 0,6⁴ ≈ 0,1244 atau 12,44%.
+
+## 32. Distribusi Poisson
+
+Distribusi Poisson menghitung banyak kejadian dalam interval waktu atau ruang tertentu, dengan rata-rata kejadian λ pada interval itu.
+
+\[
+P(X=x)=\frac{e^{-\lambda}\lambda^x}{x!}
+\]
+
+**Contoh:** rata-rata 3 pelanggan datang ke loket setiap 10 menit. Peluang tepat 2 pelanggan datang adalah e⁻³ × 3²/2! ≈ 0,2240 atau 22,40%.
+
+## 33. Distribusi Gabungan dan Marginal
+
+Untuk dua peubah acak diskrit X dan Y, distribusi gabungan menyatakan peluang keduanya bernilai tertentu sekaligus: f(x,y) = P(X=x, Y=y), dengan jumlah seluruh f(x,y) sama dengan 1.
+
+Distribusi marginal adalah distribusi satu peubah saja, diperoleh dengan menjumlahkan distribusi gabungan atas peubah lainnya:
+
+\[
+g(x)=\sum_y f(x,y), \qquad h(y)=\sum_x f(x,y)
+\]
+
+**Contoh:** jika f(0,1)=0,3 dan f(0,2)=0,3 serta f(0,0)=0, maka marginal g(0) = 0 + 0,3 + 0,3 = 0,6.
+
+## 34. Fungsi Padat Peluang (PDF)
+
+Untuk peubah acak kontinu, peluang dinyatakan sebagai luas di bawah fungsi padat peluang f(x). Syaratnya f(x) ≥ 0 dan integral f(x) pada seluruh daerah sama dengan 1. Peluang pada satu titik tepat adalah 0.
+
+\[
+P(a\le X\le b)=\int_a^b f(x)\,dx
+\]
+
+**Contoh:** waktu tunggu X mempunyai f(x) = kx² untuk 0 ≤ x ≤ 3. Dari syarat integral total 1 diperoleh k = 1/9. Peluang menunggu 1 sampai 2 menit adalah integral (1/9)x² dari 1 ke 2, yaitu 7/27 ≈ 0,2593 atau 25,93%.
+
+## 35. Metode Sampling
+
+Sampling adalah cara mengambil sampel dari populasi. Pada probability sampling setiap anggota populasi mempunyai peluang terpilih yang diketahui: simple random sampling (acak sederhana), stratified sampling (dari tiap strata atau kelompok homogen), cluster sampling (memilih beberapa klaster secara acak), dan systematic sampling (interval tetap dari daftar).
+
+Pada non-probability sampling peluang terpilih tidak sama atau tidak diketahui: convenience sampling (yang paling mudah dijangkau), purposive sampling (berdasarkan kriteria tujuan), quota sampling (kuota per kategori), dan snowball sampling (rekomendasi dari responden sebelumnya).
+
+**Contoh:** survei kepuasan mahasiswa dari 5 program studi yang ingin memastikan tiap prodi terwakili secara proporsional paling tepat memakai stratified sampling.
+
+## 36. Desil dan Persentil
+
+Kuartil membagi data terurut menjadi 4 bagian, desil menjadi 10 bagian, dan persentil menjadi 100 bagian yang sama besar. Dengan metode posisi data ke-i(n+1)/pembagi:
+
+- Kuartil Qᵢ adalah data ke-i(n+1)/4.
+- Desil Dᵢ adalah data ke-i(n+1)/10.
+- Persentil Pᵢ adalah data ke-i(n+1)/100.
+
+**Contoh:** data terurut 60, 62, 65, 68, 70, 72, 75, 78, 80, 85, 90 (n=11). Q1 adalah data ke-3, yaitu 65; median Q2 data ke-6, yaitu 72; Q3 data ke-9, yaitu 80.
+
 ---
 
 # Standar kalkulator interaktif

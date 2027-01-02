@@ -39,6 +39,16 @@ const summaries = [
   'Menafsirkan simpangan baku dalam satuan data asli.',
   'Mengukur arah dan tingkat kemencengan distribusi.',
   'Membandingkan frekuensi relatif simulasi dengan peluang teori.',
+  'Memperbarui peluang asal setelah hasil diketahui.',
+  'Menghitung peluang hasil dengan lebih dari dua kategori.',
+  'Menghitung peluang pengambilan tanpa pengembalian.',
+  'Menghitung percobaan sampai sukses pertama.',
+  'Menghitung percobaan sampai sukses ke-k.',
+  'Menghitung banyak kejadian dalam interval waktu atau ruang.',
+  'Menurunkan distribusi satu peubah dari distribusi gabungan.',
+  'Menghitung peluang kontinu sebagai luas di bawah kurva PDF.',
+  'Memilih cara mengambil sampel dari populasi.',
+  'Membagi data terurut menjadi sepuluh dan seratus bagian.',
 ];
 
 const enrichment = [
@@ -69,6 +79,16 @@ const enrichment = [
   { formula: 'Populasi: σ=√σ²; sampel: s=√s²', components: 'Varians mengukur penyebaran dalam satuan kuadrat; akar kuadratnya, simpangan baku, kembali ke satuan asli data. Pilih rumus populasi atau sampel sesuai cakupan data.', application: 'Jika standar deviasi waktu perjalanan adalah 5 menit, jarak tipikal data dari mean sekitar 5 menit; ini bukan batas mutlak untuk setiap perjalanan.', links: ['solver', 'quiz'] },
   { formula: 'G₁ = n/[(n−1)(n−2)] × Σ[(xᵢ−x̄)/s]³', components: 'xᵢ adalah data; x̄ adalah mean; s adalah simpangan baku sampel; n≥3. Rumus di kalkulator adalah estimator Fisher–Pearson terkoreksi; nilai positif mengarah ke ekor kanan, negatif ke ekor kiri.', application: 'Waktu penyelesaian tugas yang kebanyakan singkat tetapi beberapa sangat lama biasanya memiliki ekor panjang di kanan dan skewness positif.', links: ['solver', 'quiz'] },
   { formula: 'Peluang empiris = frekuensi kejadian / jumlah percobaan', components: 'Frekuensi kejadian adalah jumlah keberhasilan yang teramati; jumlah percobaan adalah banyak simulasi. Peluang teoretis dihitung dari model, sedangkan empiris berubah-ubah antar simulasi.', application: 'Lempar dadu 600 kali dan catat kemunculan angka 6. Frekuensi relatifnya dibandingkan dengan peluang teoretis 1/6; hasil simulasi tidak harus tepat 100 kali.', links: ['dice', 'coin', 'cards', 'balls'] },
+  { formula: 'P(A|B) = P(B|A)·P(A) / P(B)', components: 'P(A) adalah peluang awal; P(B|A) peluang hasil B jika A terjadi; P(B) peluang total hasil dari semua asal. Bayes membalik arah syarat setelah hasil diketahui.', application: 'Barang cacat dari pemasok Z (20%, cacat 3%) di antara X dan Y: P(Z|cacat) = 0,006/0,017 ≈ 0,353.', links: ['cards', 'balls'] },
+  { formula: 'P = n!/(x₁!x₂!…xₖ!) · p₁ˣ¹p₂ˣ²…pₖˣᵏ', components: 'n adalah banyak percobaan; xᵢ banyak hasil kategori i; pᵢ peluang kategori i. Jumlah semua xᵢ harus n dan jumlah semua pᵢ harus 1.', application: 'Tepat 3 motor, 2 mobil, 1 angkutan umum dari 6 mahasiswa berpeluang 0,09.', links: ['distributions'] },
+  { formula: 'P(X=x) = C(K,x)C(N−K,n−x) / C(N,n)', components: 'N ukuran populasi; K banyak kategori sukses; n banyak diambil tanpa pengembalian; x banyak sukses terambil.', application: 'Tepat 2 cacat dari 3 pengambilan pada kotak 10 komponen berisi 4 cacat berpeluang 0,30.', links: ['balls', 'distributions'] },
+  { formula: 'P(X=x) = (1−p)ˣ⁻¹p', components: 'p peluang sukses tiap percobaan; x nomor percobaan saat sukses pertama terjadi. Percobaan harus independen dengan p tetap.', application: 'Sukses pertama pada percobaan ke-4 dengan p=0,2 berpeluang 0,1024.', links: ['distributions'] },
+  { formula: 'P(X=x) = C(x−1,k−1)pᵏ(1−p)ˣ⁻ᵏ', components: 'k adalah sukses ke berapa yang ditunggu; x nomor percobaan saat sukses ke-k terjadi; p peluang sukses.', application: 'Sukses ke-3 tepat pada percobaan ke-7 dengan p=0,4 berpeluang sekitar 0,1244.', links: ['distributions'] },
+  { formula: 'P(X=x) = e⁻λ λˣ / x!', components: 'λ adalah rata-rata banyak kejadian pada interval; x banyak kejadian yang ditanyakan. Interval waktu atau ruang harus tetap.', application: 'Tepat 2 pelanggan dalam 10 menit dengan rata-rata 3 berpeluang sekitar 0,2240.', links: ['distributions'] },
+  { formula: 'g(x) = Σᵧ f(x,y); h(y) = Σₓ f(x,y)', components: 'f(x,y) adalah peluang gabungan X=x dan Y=y. Marginal diperoleh dengan menjumlahkan atas peubah lain.', application: 'Jika f(0,0)=0, f(0,1)=0,3, f(0,2)=0,3 maka g(0)=0,6.', links: ['distributions'] },
+  { formula: 'P(a≤X≤b) = ∫ₐᵇ f(x) dx, dengan ∫ f(x) dx = 1', components: 'f(x) adalah fungsi padat peluang; peluang adalah luas di bawah kurva. Peluang satu titik tepat pada peubah kontinu adalah 0.', application: 'Untuk f(x)=(1/9)x² pada 0≤x≤3, P(1≤X≤2)=7/27≈0,2593.', links: ['continuous'] },
+  { formula: 'Probability sampling: simple random, stratified, cluster, systematic. Non-probability: convenience, purposive, quota, snowball.', components: 'Populasi adalah seluruh sasaran; sampel sebagian yang diambil. Probability sampling memberi peluang terpilih yang diketahui sehingga hasil lebih dapat digeneralisasi.', application: 'Survei 5 program studi agar tiap prodi terwakili proporsional memakai stratified sampling.', links: ['quiz', 'solver'] },
+  { formula: 'Qᵢ = data ke-i(n+1)/4; Dᵢ = data ke-i(n+1)/10; Pᵢ = data ke-i(n+1)/100', components: 'n adalah banyak data terurut; i nomor kuartil, desil, atau persentil. Konvensi posisi dapat berbeda antar buku, ikuti yang ditetapkan dosen.', application: 'Data 11 nilai terurut 60 sampai 90 memiliki Q1=65, median=72, Q3=80.', links: ['quiz', 'solver'] },
 ];
 
 const interactiveFeatures = {
@@ -109,6 +129,16 @@ const practice = [
   { question: 'Berapa standar deviasi populasi data 2, 4, 6? (desimal)', answer: Math.sqrt(8 / 3), tolerance: 0.01, explain: 'Standar deviasi = √(8/3) ≈ 1,633.' },
   { question: 'Apakah data 1, 2, 3, 4, 5 simetris atau menceng? (jawab: simetris)', answer: 'simetris', explain: 'Data tersusun simetris di sekitar mean 3; skewness-nya 0.' },
   { question: 'Jika jumlah percobaan makin besar, apakah frekuensi relatif pasti sama persis dengan peluang teori? (jawab: tidak)', answer: 'tidak', explain: 'Frekuensi relatif cenderung mendekati peluang teoretis, tetapi hasil acak tidak harus sama persis.' },
+  { question: 'P(B|A)=0,3, P(A)=0,5, dan P(B)=0,25. Berapa P(A|B)?', answer: 0.6, explain: 'P(A|B) = 0,3×0,5/0,25 = 0,6.' },
+  { question: 'Berapa koefisien multinomial untuk susunan 3, 2, 1 dari 6 percobaan?', answer: 60, explain: '6!/(3!2!1!) = 60.' },
+  { question: 'Kotak 10 komponen berisi 4 cacat, diambil 3 tanpa pengembalian. Berapa peluang tepat 2 cacat?', answer: 0.3, explain: 'C(4,2)C(6,1)/C(10,3) = 36/120 = 0,3.' },
+  { question: 'Peluang sukses 0,2. Berapa peluang sukses pertama pada percobaan ke-4?', answer: 0.1024, explain: '0,8³ × 0,2 = 0,1024.' },
+  { question: 'Peluang sukses 0,4. Berapa peluang sukses ke-3 tepat pada percobaan ke-7? (desimal)', answer: 0.1244, tolerance: 0.001, explain: 'C(6,2) × 0,4³ × 0,6⁴ ≈ 0,1244.' },
+  { question: 'Rata-rata 3 kejadian per interval. Berapa peluang tepat 2 kejadian? (desimal)', answer: 0.224, tolerance: 0.001, explain: 'e⁻³ × 3²/2! ≈ 0,2240.' },
+  { question: 'Jika f(0,0)=0, f(0,1)=0,3, dan f(0,2)=0,3, berapa marginal g(0)?', answer: 0.6, explain: 'g(0) = 0 + 0,3 + 0,3 = 0,6.' },
+  { question: 'Untuk f(x)=(1/9)x² pada 0≤x≤3, berapa P(1≤X≤2)? (desimal)', answer: 7/27, tolerance: 0.001, explain: 'Integral (1/9)x² dari 1 ke 2 adalah 7/27 ≈ 0,2593.' },
+  { question: 'Survei agar tiap program studi terwakili proporsional memakai sampling apa? (jawab: stratified)', answer: 'stratified', explain: 'Stratified sampling mengambil sampel dari tiap strata, dalam hal ini tiap program studi.' },
+  { question: 'Desil membagi data terurut menjadi berapa bagian?', answer: 10, explain: 'Desil membagi data menjadi 10 bagian sama besar.' },
 ];
 
 function escapeHtml(value) {
@@ -214,7 +244,9 @@ function parseLessons(source) {
     let end = matches[index + 1]?.index ?? source.indexOf('\n# Standar kalkulator interaktif', start);
     if (end < 0) end = source.length;
     const number = Number(match[1]);
-    const category = categories.find((item) => number >= item.first && number <= item.last);
+    const categoryOverrides = { 27: 'basics', 28: 'distributions', 29: 'distributions', 30: 'distributions', 31: 'distributions', 32: 'distributions', 33: 'distributions', 34: 'distributions', 35: 'statistics', 36: 'statistics' };
+    const category = categories.find((item) => item.id === categoryOverrides[number])
+      ?? categories.find((item) => number >= item.first && number <= item.last);
     return {
       number,
       title: match[2].trim(),
@@ -273,8 +305,8 @@ function isCorrectAnswer(value, expected, tolerance = 0.005) {
 
 export function initMaterialsPage() {
   const root = document.querySelector('#materials-app');
-  if (!root || lessons.length !== 26) {
-    if (root) console.error(`Materi pembelajaran tidak lengkap: ditemukan ${lessons.length} dari 26 topik.`);
+  if (!root || lessons.length !== 36) {
+    if (root) console.error(`Materi pembelajaran tidak lengkap: ditemukan ${lessons.length} dari 36 topik.`);
     return;
   }
 
@@ -285,9 +317,9 @@ export function initMaterialsPage() {
   root.innerHTML = `
     <div class="materials-learning">
       <header class="materials-learning__intro">
-        <p class="materials-learning__path"><strong>Jalur belajar yang disarankan:</strong> mulai dari Panduan 10 bab di bagian atas halaman ini secara berurutan, lalu gunakan 26 kartu topik di bawah untuk memperdalam topik tertentu beserta kalkulator dan latihannya.</p>
+        <p class="materials-learning__path"><strong>Jalur belajar yang disarankan:</strong> mulai dari Panduan 10 bab di bagian atas halaman ini secara berurutan, lalu gunakan 36 kartu topik di bawah untuk memperdalam topik tertentu beserta kalkulator dan latihannya.</p>
         <div class="materials-learning__progress" aria-live="polite">
-          <strong data-course-progress>0 dari 26 selesai</strong>
+          <strong data-course-progress>0 dari 36 selesai</strong>
         </div>
       </header>
       <div class="materials-learning__tools">
@@ -327,7 +359,7 @@ export function initMaterialsPage() {
 
   function renderProgress() {
     const completed = lessons.filter(({ number }) => progress.has(number)).length;
-    root.querySelector('[data-course-progress]').textContent = `${completed} dari 26 selesai`;
+    root.querySelector('[data-course-progress]').textContent = `${completed} dari 36 selesai`;
   }
 
   function renderCategories() {
