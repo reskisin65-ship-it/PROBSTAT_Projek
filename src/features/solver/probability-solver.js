@@ -2554,6 +2554,16 @@ async function runAnalysis() {
     return;
   }
 
+  const localHypergeometric = analyzeProblem(rawText);
+  if (localHypergeometric && !localHypergeometric.error &&
+      localHypergeometric.model === 'balls' && localHypergeometric.drawCount >= 3) {
+    ui.status.classList.remove('error');
+    ui.status.textContent = 'Soal dihitung dengan mesin lokal (hipergeometrik).';
+    setDiagnostics('local', 'completed', 'success');
+    showSolution(localHypergeometric);
+    return;
+  }
+
   ui.submit.disabled = true;
   ui.output.hidden = true;
   ui.status.classList.add('is-loading');
