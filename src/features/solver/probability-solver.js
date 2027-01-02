@@ -729,6 +729,10 @@ function solveGenericHypergeometric(text) {
 function analyzeProblem(rawText) {
   const text = normalizeText(rawText);
 
+
+  const genericHypergeometric = solveGenericHypergeometric(text);
+  if (genericHypergeometric) return genericHypergeometric;
+
   // Analisis soal permutasi dan kombinasi
 const advancedResult =
   analyzeAdvancedProblem(text);
@@ -751,9 +755,6 @@ if (conditionalResult) {
       error: 'Masukkan soal terlebih dahulu.'
     };
   }
-
-  const genericHypergeometric = solveGenericHypergeometric(text);
-  if (genericHypergeometric) return genericHypergeometric;
 
   if (text.includes('dadu')) {
     const twoDice =
