@@ -692,6 +692,40 @@ function solveBalls(text) {
    MAIN PROBLEM ANALYZER
 ========================================== */
 
+
+function solveGenericHypergeometric(text) {
+  const pop = text.match(/dari\s+(\d+)\s+(produk|siswa|orang|barang)(?:\s+ada)?\s+(\d+)\s+(cacat|perempuan|rusak|baik)/);
+  const draw = text.match(/(?:diambil|dipilih)\s+(\d+)/);
+  const exact = text.match(/tepat\s+(\d+)\s+(cacat|perempuan|rusak|baik)/);
+  if (!pop || !draw || !exact) return null;
+  const total = Number(pop[1]);
+  const special = Number(pop[3]);
+  const n = Number(draw[1]);
+  const k = Number(exact[1]);
+  if (special > total || n > total || k > n) return null;
+  const favorable = combinationValue(special, k) * combinationValue(total - special, n - k);
+  const denominator = combinationValue(total, n);
+  return createResult({
+    title: 'Peluang hipergeometrik',
+    model: 'balls',
+    favorable,
+    total: denominator,
+    sample: [{ value: `${exact[2]}: ${special}`, favorable: true }, { value: `lainnya: ${total - special}`, favorable: false }],
+    counts: { merah: special, biru: total - special, kuning: 0, putih: 0 },
+    target: 'merah',
+    drawCount: n,
+    replacement: 'without',
+    steps: [
+      `Seluruhnya ada ${total}, yang ${exact[2]} ada ${special}, diambil ${n} tanpa pengembalian.`,
+      `Banyak cara memilih ${n} dari ${total} adalah C(${total},${n}) = ${denominator}.`,
+      `Banyak cara mendapatkan tepat ${k} ${exact[2]} adalah C(${special},${k}) x C(${total - special},${n - k}) = ${favorable}.`,
+      `Peluangnya = ${favorable}/${denominator} = ${simplifyFraction(favorable, denominator)}.`
+    ],
+    description: 'Visualisasi komposisi sesuai soal.',
+    summary: `Peluang tepat ${k} ${exact[2]} adalah ${simplifyFraction(favorable, denominator)}.`
+  });
+}
+
 function analyzeProblem(rawText) {
   const text = normalizeText(rawText);
 
@@ -717,6 +751,9 @@ if (conditionalResult) {
       error: 'Masukkan soal terlebih dahulu.'
     };
   }
+
+  const genericHypergeometric = solveGenericHypergeometric(text);
+  if (genericHypergeometric) return genericHypergeometric;
 
   if (text.includes('dadu')) {
     const twoDice =
@@ -2556,7 +2593,7 @@ async function runAnalysis() {
 
   const localHypergeometric = analyzeProblem(rawText);
   if (localHypergeometric && !localHypergeometric.error &&
-      localHypergeometric.model === 'balls' && localHypergeometric.drawCount >= 3) {
+      localHypergeometric.model === 'balls' && localHypergeometric.drawCount >= 2) {
     ui.status.classList.remove('error');
     ui.status.textContent = 'Soal dihitung dengan mesin lokal (hipergeometrik).';
     setDiagnostics('local', 'completed', 'success');
