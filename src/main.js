@@ -11,6 +11,7 @@ await import('./features/opening/opening.js');
 
 const { initApp } = await import('./app/app.js');
 initApp();
+document.documentElement.classList.add('app-ready');
 
 await import('./features/coin/coin-lab.js');
 await import('./features/cards/cards-lab.js');
