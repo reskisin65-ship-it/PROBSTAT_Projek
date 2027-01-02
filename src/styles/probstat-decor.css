@@ -1394,3 +1394,55 @@ html[data-theme="dark"] .lesson-page .lesson-section-label { background: #0f172a
   .keyword-flip { margin-top: 196px; }
   .keyword-flip__character { width: 282px; top: -184px; }
 }
+
+/* ===== Tahap akhir: font, hover, dan kontras dua tema ===== */
+body, button, input, select, textarea {
+  font-family: 'Plus Jakarta Sans', 'Segoe UI', sans-serif;
+}
+h1, h2, h3, h4, .lesson-card__title, .materials-group__title {
+  font-family: 'Plus Jakarta Sans', 'Segoe UI', sans-serif;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+p, li, .lesson-card__summary { font-weight: 450; }
+/* Hover liquid hanya untuk tombol, bukan kartu */
+.materials-group .lesson-card::before { content: none; }
+.materials-group .lesson-card {
+  transition: transform .22s ease, box-shadow .22s ease;
+}
+.materials-group .lesson-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 8px 10px 0 rgba(15, 23, 42, .9);
+  color: inherit;
+}
+.materials-group .lesson-card:hover :is(.lesson-card__title, .lesson-card__summary, .lesson-card__status, .lesson-card__number) { color: inherit; }
+/* Teks tombol selalu terbaca di atas cairan */
+.btn:hover, .learning-feature-link:hover, .category-filter:hover,
+.lesson-page__back:hover, .practice-form button:hover {
+  color: #ffffff;
+  transition: color .18s ease .08s, transform .18s ease, box-shadow .18s ease;
+}
+html[data-theme="dark"] .btn::before,
+html[data-theme="dark"] .learning-feature-link::before,
+html[data-theme="dark"] .category-filter::before,
+html[data-theme="dark"] .lesson-page__back::before,
+html[data-theme="dark"] .practice-form button::before {
+  background:
+    radial-gradient(circle at 12px 14px, transparent 11px, #10b981 12px) 0 0 / 26px 18px repeat-x,
+    linear-gradient(#10b981, #10b981);
+}
+html[data-theme="dark"] .btn:hover,
+html[data-theme="dark"] .learning-feature-link:hover,
+html[data-theme="dark"] .category-filter:hover,
+html[data-theme="dark"] .lesson-page__back:hover,
+html[data-theme="dark"] .practice-form button:hover { color: #06281c; }
+html[data-theme="dark"] .materials-group .lesson-card:hover { box-shadow: 8px 10px 0 rgba(0, 0, 0, .6); }
+
+/* Kontras hover dan label di kedua tema */
+.btn:hover, .learning-feature-link:hover, .category-filter:hover,
+.lesson-page__back:hover, .practice-form button:hover { color: #ffffff !important; }
+html[data-theme="dark"] .btn:hover, html[data-theme="dark"] .learning-feature-link:hover,
+html[data-theme="dark"] .category-filter:hover, html[data-theme="dark"] .lesson-page__back:hover,
+html[data-theme="dark"] .practice-form button:hover { color: #06281c !important; }
+html[data-theme="dark"] .materials-group__count,
+html[data-theme="dark"] .lesson-card__status { color: #0f172a; }
