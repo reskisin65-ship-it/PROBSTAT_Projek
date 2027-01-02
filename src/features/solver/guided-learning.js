@@ -230,10 +230,6 @@ if (Object.values(ui).every(Boolean)) {
         legend.appendChild(entry);
       }
       wrap.appendChild(legend);
-      if (slideIndex >= 3 && favorableShown > 0) {
-        wrap.appendChild(element('div', 'guided-mixed-count',
-          `Yang dilingkari ada ${favorableShown} dari ${totalShown}, itulah bagian yang dihitung pada pembilang rumus.`));
-      }
       container.appendChild(wrap);
       return;
     }

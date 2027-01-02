@@ -2355,9 +2355,6 @@ function renderSolver2D(problem, selected = null) {
       }
     });
     visual.appendChild(pile);
-    if (favorableItems > 0) {
-      add2dLabel(visual, `Yang dilingkari ada ${favorableItems} dari ${totalItems}, itulah bagian yang dihitung pada pembilang rumus.`, 'guided-mixed-count');
-    }
   } else if (problem.kind === 'counting' || problem.model === 'counting') {
     add2dLabel(visual, problem.formula || problem.fraction || 'Kombinasi', 'solver-2d-formula');
     add2dLabel(visual, '=', 'solver-2d-operator');
