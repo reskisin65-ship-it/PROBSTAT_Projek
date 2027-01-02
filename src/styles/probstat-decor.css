@@ -1370,3 +1370,27 @@ html[data-theme="dark"] .lesson-page .lesson-section-label { background: #0f172a
 .keyword-flip__inner { z-index: 1; }
 .keyword-flip__hand { z-index: 2; }
 @media (max-width: 640px) { .keyword-flip__character { top: -146px; } }
+
+/* Penyesuaian dari pengamatan langsung web referensi */
+.keyword-flip { margin-top: 262px; }
+.keyword-flip__character { width: 378px; top: -246px; }
+.keyword-flip__inner { transition: transform .5s cubic-bezier(.3, .7, .3, 1); }
+.keyword-flip:hover .keyword-flip__inner { transition-duration: .5s; }
+/* Liquid fill naik dari bawah seperti tombol referensi */
+.btn::before, .learning-feature-link::before, .category-filter::before,
+.lesson-page__back::before, .practice-form button::before,
+.materials-group .lesson-card::before {
+  top: auto; bottom: -8px;
+  background:
+    radial-gradient(circle at 12px 14px, transparent 11px, #0f172a 12px) 0 0 / 26px 18px repeat-x,
+    linear-gradient(#0f172a, #0f172a);
+  transform: translateY(112%);
+  transition: transform .4s cubic-bezier(.2, .7, .3, 1);
+}
+.btn:hover::before, .learning-feature-link:hover::before, .category-filter:hover::before,
+.lesson-page__back:hover::before, .practice-form button:hover::before,
+.materials-group .lesson-card:hover::before { transform: translateY(0); }
+@media (max-width: 640px) {
+  .keyword-flip { margin-top: 196px; }
+  .keyword-flip__character { width: 282px; top: -184px; }
+}
