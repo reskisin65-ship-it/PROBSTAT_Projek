@@ -320,7 +320,7 @@ export function initMaterialsPage() {
 
   const grid = root.querySelector('[data-lesson-grid]');
   const dialog = root.querySelector('.lesson-page');
-  const article = root.querySelector('[data-lesson-content]');
+  const article = root.querySelector('.lesson-dialog__body');
   const body = root.querySelector('.lesson-dialog__body');
   const closeButton = root.querySelector('.lesson-page__back');
   const search = root.querySelector('[data-material-search]');
