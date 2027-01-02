@@ -2298,18 +2298,26 @@ function renderSolver2D(problem, selected = null) {
     if (!values.length) add2dLabel(visual, 'Ruang sampel dadu', 'solver-2d-placeholder');
   } else if (problem.model === 'balls') {
     const counts = problem.counts || {};
+    const pile = document.createElement('div');
+    pile.className = 'guided-object-pile guided-mixed-pile';
+    let totalBalls = 0;
+    let favorableBalls = 0;
     Object.entries(counts).forEach(([color, count]) => {
       if (count < 1) return;
-      const item = document.createElement('div');
-      item.className = `solver-2d-item${color === problem.target ? ' favorable' : ''}`;
-      const dot = document.createElement('i');
-      dot.className = 'solver-2d-ball';
-      dot.dataset.color = color.toLowerCase();
-      item.appendChild(dot);
-      add2dLabel(item, color);
-      add2dLabel(item, `${count} bola`, 'solver-2d-count');
-      visual.appendChild(item);
+      totalBalls += count;
+      if (color === problem.target) favorableBalls += count;
+      for (let i = 0; i < Math.min(count, 60); i += 1) {
+        const dot = document.createElement('span');
+        dot.className = `guided-object-shape shape-sphere${color === problem.target ? ' circled' : ''}`;
+        dot.style.backgroundColor = { merah: '#e75059', biru: '#368ce8', kuning: '#f2c94c', putih: '#f7f8fb', hijau: '#3bb987' }[color] || '#6f8aa6';
+        pile.appendChild(dot);
+      }
     });
+    if (totalBalls) {
+      visual.appendChild(pile);
+      const pct = (favorableBalls / totalBalls * 100).toFixed(2).replace(/\.00$/, '');
+      add2dLabel(visual, `Yang dilingkari ada ${favorableBalls} dari ${totalBalls} bola, jadi peluangnya ${favorableBalls}/${totalBalls} = ${pct}%`, 'guided-mixed-count');
+    }
     if (!visual.childElementCount) add2dLabel(visual, problem.description || 'Komposisi bola', 'solver-2d-placeholder');
   } else if (problem.model === 'coin') {
     const coins = problem.sample?.length ? problem.sample.slice(0, 3) : [{ value: 'ANGKA', favorable: true }];
@@ -2331,17 +2339,25 @@ function renderSolver2D(problem, selected = null) {
     });
     if (!cards.length) add2dLabel(visual, 'Kartu terpilih', 'solver-2d-placeholder');
   } else if (problem.model === 'ai' && problem.aiSolution?.visualization?.items) {
+    const pile = document.createElement('div');
+    pile.className = 'guided-object-pile guided-mixed-pile';
+    let totalItems = 0;
+    let favorableItems = 0;
     problem.aiSolution.visualization.items.forEach((item) => {
-      const object = document.createElement('div');
-      object.className = `solver-2d-item${item.favorable ? ' favorable' : ''}`;
-      const shape = document.createElement('i');
-      shape.className = `solver-2d-shape shape-${item.shape}`;
-      shape.dataset.color = item.color.toLowerCase();
-      object.appendChild(shape);
-      add2dLabel(object, item.label);
-      add2dLabel(object, `×${item.count}`, 'solver-2d-count');
-      visual.appendChild(object);
+      totalItems += item.count;
+      if (item.favorable) favorableItems += item.count;
+      for (let i = 0; i < Math.min(item.count, 60); i += 1) {
+        const shape = document.createElement('span');
+        shape.className = `guided-object-shape shape-${item.shape}${item.favorable ? ' circled' : ''}`;
+        shape.style.backgroundColor = { red: '#e75059', blue: '#368ce8', yellow: '#f2c94c', white: '#f7f8fb', green: '#3bb987', purple: '#9b75db', orange: '#f2934b', black: '#283342', gray: '#aeb8c2', gold: '#d8ad4c' }[item.color] || '#6f8aa6';
+        shape.title = item.label;
+        pile.appendChild(shape);
+      }
     });
+    visual.appendChild(pile);
+    if (favorableItems > 0) {
+      add2dLabel(visual, `Yang dilingkari ada ${favorableItems} dari ${totalItems}, itulah bagian yang dihitung pada pembilang rumus.`, 'guided-mixed-count');
+    }
   } else if (problem.kind === 'counting' || problem.model === 'counting') {
     add2dLabel(visual, problem.formula || problem.fraction || 'Kombinasi', 'solver-2d-formula');
     add2dLabel(visual, '=', 'solver-2d-operator');
