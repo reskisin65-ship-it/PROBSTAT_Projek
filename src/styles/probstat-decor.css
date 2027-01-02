@@ -1336,3 +1336,17 @@ html[data-theme="dark"] .lesson-page .lesson-section-label { background: #0f172a
 .keyword-flip__character { width: 190px; height: auto; margin-bottom: -34px; z-index: 1; }
 .keyword-flip__front { justify-content: flex-end; padding-bottom: 44px; }
 .keyword-flip__sign { position: relative; z-index: 2; }
+
+/* Karakter di luar kartu, memegang papan dari belakang seperti referensi */
+.keyword-flip { margin-top: 150px; }
+.keyword-flip__front { overflow: visible; justify-content: center; padding-bottom: 28px; }
+.keyword-flip__character {
+  position: absolute;
+  left: 50%;
+  top: -138px;
+  width: 210px;
+  margin: 0;
+  transform: translateX(-50%);
+  z-index: -1;
+}
+.keyword-flip__sign { margin-top: 10px; }
