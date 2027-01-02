@@ -1458,3 +1458,18 @@ html[data-theme="dark"] .category-filter[aria-pressed="true"] {
   background: #0ea5e9;
   color: #ffffff;
 }
+
+/* Kartu tidak memakai liquid fill, hanya terangkat saat hover */
+.scene-card::before, .sample-panel::before, .question-card::before,
+.steps-card::before, .answer-card::before, .topic-chip::before,
+.dashboard-feature::before, .material-card::before, .guide-card::before,
+.lesson-card::before, .about-member::before { content: none !important; }
+.scene-card, .sample-panel, .question-card, .steps-card, .answer-card,
+.dashboard-feature, .material-card, .guide-card, .about-member {
+  transition: transform .22s ease, box-shadow .22s ease;
+}
+.scene-card:hover, .sample-panel:hover, .question-card:hover,
+.steps-card:hover, .answer-card:hover, .dashboard-feature:hover,
+.material-card:hover, .guide-card:hover, .about-member:hover {
+  transform: translateY(-4px);
+}
