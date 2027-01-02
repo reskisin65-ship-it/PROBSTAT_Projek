@@ -1446,3 +1446,15 @@ html[data-theme="dark"] .category-filter:hover, html[data-theme="dark"] .lesson-
 html[data-theme="dark"] .practice-form button:hover { color: #06281c !important; }
 html[data-theme="dark"] .materials-group__count,
 html[data-theme="dark"] .lesson-card__status { color: #0f172a; }
+
+/* Tombol filter tema gelap: latar gelap, teks terang */
+html[data-theme="dark"] .category-filter {
+  background: #16283f;
+  color: #e2e8f0;
+  border-color: rgba(226, 232, 240, .7);
+}
+html[data-theme="dark"] .category-filter.is-active,
+html[data-theme="dark"] .category-filter[aria-pressed="true"] {
+  background: #0ea5e9;
+  color: #ffffff;
+}
