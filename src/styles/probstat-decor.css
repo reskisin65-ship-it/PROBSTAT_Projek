@@ -1473,3 +1473,18 @@ html[data-theme="dark"] .category-filter[aria-pressed="true"] {
 .material-card:hover, .guide-card:hover, .about-member:hover {
   transform: translateY(-4px);
 }
+
+/* Footer situs */
+.site-footer { padding: 28px 4px 110px; }
+.home-footer-content {
+  display: flex; flex-wrap: wrap; align-items: center;
+  justify-content: space-between; gap: 18px;
+  padding-top: 20px; border-top: 2px solid rgba(15, 23, 42, .14);
+}
+.home-footer-brand { display: flex; align-items: center; gap: 14px; max-width: 520px; }
+.home-footer-mark { width: 46px; height: 46px; flex: none; }
+.home-footer-brand span { font-size: 14px; line-height: 1.55; }
+.home-footer-nav { display: flex; flex-wrap: wrap; gap: 18px; }
+.home-footer-nav a { font-weight: 800; text-decoration: none; color: inherit; }
+.home-footer-nav a:last-child { color: #db2777; }
+html[data-theme="dark"] .home-footer-content { border-top-color: rgba(226, 232, 240, .2); }
