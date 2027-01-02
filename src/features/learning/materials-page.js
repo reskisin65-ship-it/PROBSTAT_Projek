@@ -490,10 +490,23 @@ export function initMaterialsPage() {
       <button class="keyword-flip" type="button" aria-pressed="false" aria-label="Kartu kata kunci, pencet untuk membalik">
         <span class="keyword-flip__inner">
           <span class="keyword-flip__face keyword-flip__front">
-            <span class="keyword-flip__character" aria-hidden="true">
-              <span class="keyword-flip__head"><i></i><i></i><b></b></span>
-              <span class="keyword-flip__body"></span>
-            </span>
+            <svg class="keyword-flip__character" viewBox="0 0 220 150" aria-hidden="true">
+              <path d="M28 150 L44 118 Q110 96 176 118 L192 150 Z" fill="#5b7a3a" stroke="#0f172a" stroke-width="3"/>
+              <path d="M96 92 h28 v26 q-14 10 -28 0 Z" fill="#a06a42"/>
+              <ellipse cx="62" cy="62" rx="11" ry="16" fill="#b57a4e"/>
+              <ellipse cx="158" cy="62" rx="11" ry="16" fill="#8f5c36"/>
+              <path d="M64 34 Q64 104 110 112 Q156 104 156 34 Q156 14 110 12 Q64 14 64 34Z" fill="#b57a4e"/>
+              <path d="M110 12 Q156 14 156 34 Q156 104 110 112 Z" fill="#9c653c"/>
+              <path d="M60 40 L58 16 L72 26 L74 6 L88 20 L94 2 L106 17 L114 1 L122 17 L134 4 L138 21 L150 10 L150 28 L160 20 L158 44 Q140 26 110 27 Q78 26 60 40Z" fill="#14100d"/>
+              <path d="M76 52 Q88 46 99 51" stroke="#14100d" stroke-width="5" fill="none" stroke-linecap="round"/>
+              <path d="M121 51 Q132 46 144 52" stroke="#14100d" stroke-width="5" fill="none" stroke-linecap="round"/>
+              <ellipse cx="88" cy="64" rx="11" ry="7" fill="#ffffff"/>
+              <ellipse cx="132" cy="64" rx="11" ry="7" fill="#ffffff"/>
+              <circle cx="88" cy="64" r="4.5" fill="#14100d"/>
+              <circle cx="132" cy="64" r="4.5" fill="#14100d"/>
+              <path d="M110 66 L104 84 Q110 88 116 84" stroke="#7c4c28" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+              <path d="M94 98 Q110 106 126 98 Q118 110 110 110 Q102 110 94 98Z" fill="#8a4f35"/>
+            </svg>
             <span class="keyword-flip__sign">
               <strong>PROBSTAT</strong>
               <small>Pencet buat lihat rumus kunci</small>

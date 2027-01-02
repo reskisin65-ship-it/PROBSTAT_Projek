@@ -1331,3 +1331,8 @@ html[data-theme="dark"] .lesson-page .lesson-section-label { background: #0f172a
   .lesson-page__back::before, .practice-form button::before,
   .materials-group .lesson-card::before { transition: none; }
 }
+
+/* Karakter pemegang papan: detail seperti referensi */
+.keyword-flip__character { width: 190px; height: auto; margin-bottom: -34px; z-index: 1; }
+.keyword-flip__front { justify-content: flex-end; padding-bottom: 44px; }
+.keyword-flip__sign { position: relative; z-index: 2; }
