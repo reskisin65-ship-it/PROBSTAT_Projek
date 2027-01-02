@@ -1361,3 +1361,12 @@ html[data-theme="dark"] .lesson-page .lesson-section-label { background: #0f172a
   .keyword-flip { margin-top: 160px; }
   .keyword-flip__character { width: 225px; top: -146px; }
 }
+
+/* Flip ke atas seperti referensi, karakter dan tangan tetap diam */
+.keyword-flip { position: relative; }
+.keyword-flip.is-flipped .keyword-flip__inner { transform: rotateX(180deg); }
+.keyword-flip__back { transform: rotateX(180deg); }
+.keyword-flip__character { top: -198px; z-index: 0; }
+.keyword-flip__inner { z-index: 1; }
+.keyword-flip__hand { z-index: 2; }
+@media (max-width: 640px) { .keyword-flip__character { top: -146px; } }

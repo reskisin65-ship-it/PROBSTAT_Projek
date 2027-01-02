@@ -488,9 +488,7 @@ export function initMaterialsPage() {
     const calculator = calculatorMarkup(lesson.number);
     article.innerHTML = `
       <button class="keyword-flip" type="button" aria-pressed="false" aria-label="Kartu kata kunci, pencet untuk membalik">
-        <span class="keyword-flip__inner">
-          <span class="keyword-flip__face keyword-flip__front">
-            <svg class="keyword-flip__character" viewBox="0 0 220 150" aria-hidden="true">
+        <svg class="keyword-flip__character" viewBox="0 0 220 150" aria-hidden="true">
               <path d="M28 150 L44 118 Q110 96 176 118 L192 150 Z" fill="#5b7a3a" stroke="#0f172a" stroke-width="3"/>
               <path d="M96 92 h28 v26 q-14 10 -28 0 Z" fill="#a06a42"/>
               <ellipse cx="62" cy="62" rx="11" ry="16" fill="#b57a4e"/>
@@ -507,12 +505,12 @@ export function initMaterialsPage() {
               <path d="M110 66 L104 84 Q110 88 116 84" stroke="#7c4c28" stroke-width="3.5" fill="none" stroke-linecap="round"/>
               <path d="M94 98 Q110 106 126 98 Q118 110 110 110 Q102 110 94 98Z" fill="#8a4f35"/>
             </svg>
-            <span class="keyword-flip__sign">
+        <span class="keyword-flip__inner">
+          <span class="keyword-flip__face keyword-flip__front">
+                        <span class="keyword-flip__sign">
               <strong>PROBSTAT</strong>
               <small>Pencet buat lihat rumus kunci</small>
             </span>
-            <span class="keyword-flip__hand keyword-flip__hand--left" aria-hidden="true"></span>
-            <span class="keyword-flip__hand keyword-flip__hand--right" aria-hidden="true"></span>
           </span>
           <span class="keyword-flip__face keyword-flip__back">
             <small>RUMUS KUNCI</small>
@@ -521,6 +519,8 @@ export function initMaterialsPage() {
             <small>Pencet lagi buat balik</small>
           </span>
         </span>
+        <span class="keyword-flip__hand keyword-flip__hand--left" aria-hidden="true"></span>
+        <span class="keyword-flip__hand keyword-flip__hand--right" aria-hidden="true"></span>
       </button>
       <section class="lesson-hero-visual" aria-hidden="true">
         <span class="lesson-hero-visual__icon">${lesson.category.icon}</span>
