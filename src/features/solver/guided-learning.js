@@ -17,7 +17,7 @@ const ui = {
 };
 
 if (Object.values(ui).every(Boolean)) {
-  const TOTAL_STEPS = 4;
+  const TOTAL_STEPS = 6;
   const COLORS = {
     red: '#e75059',
     merah: '#e75059',
@@ -96,11 +96,19 @@ if (Object.values(ui).every(Boolean)) {
       const solution = problem.aiSolution;
       return [
         {
+          title: 'Identifikasi soal',
+          description: solution.asked,
+          math: solution.analysis,
+          note: 'Kenali dulu jenis soalnya: objek apa, kejadian apa, dan cara apa yang dipakai.',
+          caption: 'Langkah 1: Kenali jenis dan isi soal.',
+          content: { type: 'text', text: solution.asked }
+        },
+        {
           title: 'Diketahui',
           description: 'Data yang tertulis pada soal dan digunakan dalam perhitungan.',
           math: solution.known.join(' · '),
           note: 'Pastikan setiap angka dan informasi berasal dari soal, bukan asumsi tambahan.',
-          caption: 'Langkah 1: Catat semua informasi yang diketahui.',
+          caption: 'Langkah 2: Catat semua informasi yang diketahui.',
           content: { type: 'list', items: solution.known }
         },
         {
@@ -108,15 +116,23 @@ if (Object.values(ui).every(Boolean)) {
           description: solution.asked,
           math: 'Tentukan kejadian atau nilai peluang yang diminta.',
           note: 'Kejadian yang ditanyakan menjadi fokus pembilang atau parameter pada rumus.',
-          caption: 'Langkah 2: Kenali dengan tepat apa yang harus dicari.',
+          caption: 'Langkah 3: Kenali dengan tepat apa yang harus dicari.',
           content: { type: 'text', text: solution.asked }
         },
         {
-          title: 'Analisis dan perhitungan',
+          title: 'Rumus dan arti komponennya',
+          description: 'Rumus yang dipakai beserta arti tiap simbol dan angka di dalamnya.',
+          math: solution.formula,
+          note: 'Setiap simbol pada rumus harus bisa kamu sebutkan artinya dari data soal.',
+          caption: 'Langkah 4: Pahami rumus dan komponennya.',
+          content: { type: 'list', items: [solution.formula, solution.analysis] }
+        },
+        {
+          title: 'Pengerjaan langkah demi langkah',
           description: solution.analysis,
           math: solution.formula,
           note: 'Ikuti urutan langkah dan periksa kembali substitusi angka ke dalam rumus.',
-          caption: 'Langkah 3: Hubungkan informasi soal dengan rumus.',
+          caption: 'Langkah 5: Kerjakan berurutan sampai jawaban.',
           content: { type: 'list', items: solution.steps }
         },
         {
@@ -124,7 +140,7 @@ if (Object.values(ui).every(Boolean)) {
           description: solution.conclusion,
           math: solution.answer,
           note: 'Jawaban akhir harus menjawab pertanyaan dengan satuan atau bentuk peluang yang sesuai.',
-          caption: 'Langkah 4: Simpulkan hasilnya.',
+          caption: 'Langkah 6: Simpulkan hasilnya.',
           content: { type: 'result', items: [solution.formula, solution.answer, solution.conclusion] }
         }
       ];
@@ -135,11 +151,19 @@ if (Object.values(ui).every(Boolean)) {
       : [problem.summary];
     return [
       {
+        title: 'Identifikasi soal',
+        description: getAsked(problem),
+        math: problem.summary,
+        note: 'Kenali dulu jenis soalnya: objek apa, kejadian apa, dan cara apa yang dipakai.',
+        caption: 'Langkah 1: Kenali jenis dan isi soal.',
+        content: { type: 'text', text: getAsked(problem) }
+      },
+      {
         title: 'Diketahui',
         description: `Informasi utama pada soal: ${problem.title.toLowerCase()}.`,
         math: getKnown(problem).join(' · '),
         note: 'Kumpulkan data yang diketahui sebelum memilih rumus.',
-        caption: 'Langkah 1: Baca data pada soal.',
+        caption: 'Langkah 2: Baca data pada soal.',
         content: { type: 'list', items: getKnown(problem) }
       },
       {
@@ -147,15 +171,23 @@ if (Object.values(ui).every(Boolean)) {
         description: getAsked(problem),
         math: 'Tentukan kejadian yang ingin dihitung.',
         note: 'Bedakan kejadian yang ditanyakan dari seluruh hasil yang mungkin.',
-        caption: 'Langkah 2: Tentukan kejadian yang dicari.',
+        caption: 'Langkah 3: Tentukan kejadian yang dicari.',
         content: { type: 'text', text: getAsked(problem) }
       },
       {
-        title: 'Analisis dan perhitungan',
+        title: 'Rumus dan arti komponennya',
+        description: 'Peluang adalah hasil yang memenuhi kejadian dibagi seluruh kemungkinan. Angka atas adalah banyak hasil yang memenuhi kejadian, angka bawah adalah ruang sampel.',
+        math: getFormula(problem),
+        note: 'Pembilang dari kejadian yang ditanyakan, penyebut dari seluruh hasil yang mungkin.',
+        caption: 'Langkah 4: Pahami rumus dan komponennya.',
+        content: { type: 'list', items: [`Hasil memenuhi kejadian: ${problem.favorable}`, `Seluruh kemungkinan: ${problem.total}`, getFormula(problem)] }
+      },
+      {
+        title: 'Pengerjaan langkah demi langkah',
         description: analysis.join(' '),
         math: getFormula(problem),
         note: 'Bandingkan banyak hasil yang memenuhi kejadian dengan ruang sampel.',
-        caption: 'Langkah 3: Susun perhitungan berdasarkan ruang sampel.',
+        caption: 'Langkah 5: Kerjakan berurutan sampai jawaban.',
         content: { type: 'list', items: analysis }
       },
       {
@@ -163,7 +195,7 @@ if (Object.values(ui).every(Boolean)) {
         description: problem.summary,
         math: getAnswer(problem),
         note: 'Peluang adalah perbandingan hasil yang memenuhi kejadian terhadap seluruh kemungkinan.',
-        caption: 'Langkah 4: Tafsirkan jawaban akhir.',
+        caption: 'Langkah 6: Tafsirkan jawaban akhir.',
         content: { type: 'result', items: [getFormula(problem), getAnswer(problem), problem.summary] }
       }
     ];
@@ -174,14 +206,19 @@ if (Object.values(ui).every(Boolean)) {
     if (visualItems?.length) {
       const grid = element('div', 'guided-object-grid');
       for (const item of visualItems) {
-        const card = element('div', `guided-object-card${item.favorable && slideIndex >= 2 ? ' favorable' : ''}`);
-        const shape = element('span', `guided-object-shape shape-${item.shape}`);
-        shape.style.backgroundColor = COLORS[item.color] || COLORS.neutral;
-        if (item.color === 'white') shape.classList.add('light-object');
-        shape.setAttribute('aria-hidden', 'true');
+        const card = element('div', `guided-object-card${item.favorable && slideIndex >= 3 ? ' favorable' : ''}`);
+        const pile = element('div', 'guided-object-pile');
+        const shown = Math.min(item.count, 36);
+        for (let i = 0; i < shown; i += 1) {
+          const shape = element('span', `guided-object-shape shape-${item.shape}`);
+          shape.style.backgroundColor = COLORS[item.color] || COLORS.neutral;
+          if (item.color === 'white') shape.classList.add('light-object');
+          shape.setAttribute('aria-hidden', 'true');
+          pile.appendChild(shape);
+        }
         const label = element('strong', '', item.label);
-        const count = element('small', '', `Jumlah: ${item.count}`);
-        card.append(shape, label, count);
+        const count = element('small', '', item.count > shown ? `${item.count} (ditampilkan ${shown})` : `Jumlah: ${item.count}`);
+        card.append(pile, label, count);
         grid.appendChild(card);
       }
       container.appendChild(grid);
@@ -192,12 +229,16 @@ if (Object.values(ui).every(Boolean)) {
       const grid = element('div', 'guided-object-grid');
       for (const [color, count] of Object.entries(problem.counts)) {
         if (!count) continue;
-        const card = element('div', `guided-object-card${color === problem.target && slideIndex >= 2 ? ' favorable' : ''}`);
-        const shape = element('span', 'guided-object-shape shape-sphere');
-        shape.style.backgroundColor = COLORS[color] || COLORS.neutral;
-        if (color === 'putih') shape.classList.add('light-object');
-        shape.setAttribute('aria-hidden', 'true');
-        card.append(shape, element('strong', '', color), element('small', '', `${count} bola`));
+        const card = element('div', `guided-object-card${color === problem.target && slideIndex >= 3 ? ' favorable' : ''}`);
+        const pile = element('div', 'guided-object-pile');
+        for (let i = 0; i < Math.min(count, 36); i += 1) {
+          const shape = element('span', 'guided-object-shape shape-sphere');
+          shape.style.backgroundColor = COLORS[color] || COLORS.neutral;
+          if (color === 'putih') shape.classList.add('light-object');
+          shape.setAttribute('aria-hidden', 'true');
+          pile.appendChild(shape);
+        }
+        card.append(pile, element('strong', '', color), element('small', '', `${count} bola`));
         grid.appendChild(card);
       }
       container.appendChild(grid);
